@@ -238,5 +238,9 @@
   modal.addEventListener('click', function (e) { if (e.target === this) closeModal(); });
   peekBtn.addEventListener('click', usePeek);
 
+  // 首屏先铺好背面卡片，保证开始遮罩有正确高度（避免遮罩塌陷到 HUD 上）
+  state.deck = buildDeck();
+  state.lock = true;
+  renderBoard();
   updateHud();
 })();
