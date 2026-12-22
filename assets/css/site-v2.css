@@ -371,3 +371,23 @@ a.rm-stage:hover .rm-body b { color: var(--lime); }
 
 .combo-card.featured .btn-ghost { border-color: rgba(255,255,255,.3); color: #fff; }
 .combo-card.featured .btn-ghost:hover { background: rgba(255,255,255,.1); }
+
+/* 导航防挤压与下拉桥接 */
+.site-nav > a, .site-nav .nav-drop > a { white-space: nowrap; }
+.site-nav .nav-drop { flex-shrink: 0; }
+.nav-sub::before { content: ""; position: absolute; left: 0; right: 0; top: -12px; height: 12px; }
+
+/* 导航折叠断点提前到 980px，避免 821～980px 宽度下导航挤压/溢出 */
+@media (max-width: 980px) {
+  .site-nav {
+    position: absolute; top: 72px; left: 14px; right: 14px; display: none; flex-direction: column; align-items: stretch;
+    background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 10px; box-shadow: var(--shadow); gap: 2px; z-index: 80;
+  }
+  .site-nav.open { display: flex; }
+  .site-nav a { padding: 11px 14px; border-radius: 10px; white-space: normal; }
+  .site-nav .nav-drop { flex-shrink: 1; }
+  .site-nav .nav-drop > a::after { display: none; }
+  .nav-sub { display: none !important; }
+  .nav-toggle { display: inline-flex; }
+  .header-actions .btn-ghost { display: none; }
+}
