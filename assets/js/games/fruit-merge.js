@@ -5,15 +5,22 @@
   var ML = window.MergeLogic;
   var boardEl = document.getElementById('mergeBoard');
   if (!ML || !boardEl) return;
+
   var scoreEl = document.getElementById('scoreVal');
   var bestEl = document.getElementById('bestVal');
+  var scorePop = document.getElementById('scorePop');
   var undoBtn = document.getElementById('undoBtn');
+  var hintBtn = document.getElementById('hintBtn');
   var restartBtn = document.getElementById('restartBtn');
+  var nextEmoji = document.getElementById('nextEmoji');
+  var evolutionEl = document.getElementById('evolution');
   var mergeModal = document.getElementById('mergeModal');
   var adModal = document.getElementById('adModal');
+  var tutorialModal = document.getElementById('tutorialModal');
   var adCountEl = document.getElementById('adCount');
   var adClaimBtn = document.getElementById('adClaimBtn');
   var BEST_KEY = 'qh_merge_best_v1';
+  var TUTORIAL_KEY = 'qh_merge_tutorial_seen_v1';
 
   var state = {
     board: ML.newGame(),
@@ -22,10 +29,15 @@
     prev: null,
     over: false,
     won: false,
-    adBusy: false
+    adBusy: false,
+    next: ML.randomLevel(),
+    hints: 3,
+    lastDir: ''
   };
   var adTimer = null;
   var adRemain = 3;
+  var popTimer = null;
+  var hintTimer = null;
 
   function loadBest() {
     var n = parseInt(localStorage.getItem(BEST_KEY) || '0', 10);
@@ -33,6 +45,24 @@
   }
   function saveBest() {
     try { localStorage.setItem(BEST_KEY, String(state.best)); } catch (e) {}
+  }
+
+  function buildEvolution() {
+    var html = '';
+    for (var lv = 1; lv <= ML.MAX_LEVEL; lv++) {
+      var def = ML.TILES[lv];
+      html += '<div class="evo-item" data-lv="' + lv + '"><span class="evo-emoji">' + def.emoji + '</span><small>' + def.name + '</small></div>';
+    }
+    evolutionEl.innerHTML = html;
+  }
+
+  function updateEvolution() {
+    var maxLv = Math.max(1, ML.maxLevel(state.board));
+    evolutionEl.querySelectorAll('.evo-item').forEach(function (el) {
+      var lv = parseInt(el.getAttribute('data-lv'), 10);
+      el.classList.toggle('reached', lv <= maxLv);
+      el.classList.toggle('current', lv === maxLv);
+    });
   }
 
   function render(anim) {
@@ -47,7 +77,8 @@
         var tile = document.createElement('div');
         tile.className = 'tile lv' + Math.min(lv, ML.MAX_LEVEL);
         if (i === anim.spawn) tile.classList.add('spawn');
-        if (merges.indexOf(i) !== -1) tile.classList.add('merged');
+        else if (merges.indexOf(i) !== -1) tile.classList.add('merged');
+        else if (anim.dir) tile.classList.add('slide-' + anim.dir);
         var def = ML.TILES[Math.min(lv, ML.MAX_LEVEL)];
         tile.innerHTML = '<span class="t-emoji">' + def.emoji + '</span><span class="t-name">' + def.name + '</span>';
         cell.appendChild(tile);
@@ -55,12 +86,28 @@
       boardEl.appendChild(cell);
     }
     updateUI();
+    updateEvolution();
   }
 
   function updateUI() {
     scoreEl.textContent = state.score;
     bestEl.textContent = state.best;
-    undoBtn.disabled = !state.prev || state.adBusy;
+    undoBtn.disabled = !state.prev || state.adBusy || state.over;
+    hintBtn.disabled = state.hints <= 0 || state.adBusy || state.over;
+    hintBtn.textContent = '提示 (' + state.hints + ')';
+    var def = ML.TILES[state.next] || ML.TILES[1];
+    nextEmoji.textContent = def.emoji;
+    nextEmoji.title = '下一块：' + def.name;
+  }
+
+  function showScorePop(points) {
+    if (!points) return;
+    scorePop.textContent = '+' + points;
+    scorePop.classList.remove('show');
+    void scorePop.offsetWidth;
+    scorePop.classList.add('show');
+    clearTimeout(popTimer);
+    popTimer = setTimeout(function () { scorePop.classList.remove('show'); }, 750);
   }
 
   function newGame() {
@@ -69,22 +116,38 @@
     state.prev = null;
     state.over = false;
     state.won = false;
+    state.adBusy = false;
+    state.next = ML.randomLevel();
+    state.hints = 3;
+    state.lastDir = '';
+    clearHint();
     closeModal(mergeModal);
+    closeModal(adModal);
+    clearInterval(adTimer);
     render();
+  }
+
+  function clearHint() {
+    clearTimeout(hintTimer);
+    boardEl.querySelectorAll('.tile.hint').forEach(function (t) { t.classList.remove('hint'); });
   }
 
   function doMove(dir) {
     if (state.over || state.adBusy) return;
-    var res = ML.move(state.board, dir);
+    clearHint();
+    var res = ML.move(state.board, dir, { level: state.next });
     if (!res.moved) return;
-    state.prev = { board: state.board.slice(), score: state.score };
+    state.prev = { board: state.board.slice(), score: state.score, next: state.next };
     state.board = res.board;
     state.score += res.gained;
+    state.next = ML.randomLevel();
+    state.lastDir = dir;
     if (state.score > state.best) {
       state.best = state.score;
       saveBest();
     }
-    render({ spawn: res.spawn, merges: res.merges });
+    render({ spawn: res.spawn, merges: res.merges, dir: dir });
+    showScorePop(res.gained);
 
     if (!state.won && res.maxMergedLevel >= ML.MAX_LEVEL) {
       state.won = true;
@@ -95,12 +158,34 @@
     }
   }
 
+  function doHint() {
+    if (state.hints <= 0) {
+      window.QH && window.QH.toast('提示次数用完了，先自己找找看');
+      return;
+    }
+    if (state.over || state.adBusy) return;
+    clearHint();
+    var pair = ML.findHint(state.board);
+    if (!pair) {
+      window.QH && window.QH.toast('现在没有相邻相同的果茶，先滑动棋盘找机会');
+      return;
+    }
+    state.hints -= 1;
+    updateUI();
+    pair.forEach(function (idx) {
+      var cell = boardEl.children[idx];
+      var tile = cell && cell.querySelector('.tile');
+      if (tile) tile.classList.add('hint');
+    });
+    hintTimer = setTimeout(clearHint, 2200);
+  }
+
   function showWin() {
     document.getElementById('mergeModalEmoji').textContent = '🍹';
     document.getElementById('mergeModalTitle').textContent = '合出招牌大满贯！';
-    document.getElementById('mergeModalDesc').textContent = '当前得分 ' + state.score + ' 分。可以继续挑战更高分，或者开一局新的。';
+    document.getElementById('mergeModalDesc').textContent = '当前得分 ' + state.score + ' 分，最高分 ' + state.best + ' 分。可以继续挑战更高分，或者开一局新的。';
     document.getElementById('mergeContinueBtn').hidden = false;
-    document.getElementById('mergeModal').classList.add('open');
+    mergeModal.classList.add('open');
   }
 
   function showGameOver() {
@@ -113,6 +198,16 @@
 
   function closeModal(el) {
     if (el) el.classList.remove('open');
+  }
+
+  /* ---------- 新手引导 ---------- */
+  function openTutorial() {
+    clearTimeout(hintTimer);
+    tutorialModal.classList.add('open');
+  }
+  function closeTutorial() {
+    tutorialModal.classList.remove('open');
+    try { localStorage.setItem(TUTORIAL_KEY, '1'); } catch (e) {}
   }
 
   /* ---------- 模拟激励视频撤销 ---------- */
@@ -150,6 +245,7 @@
     adModal.classList.remove('open');
     state.board = state.prev.board;
     state.score = state.prev.score;
+    state.next = state.prev.next;
     state.prev = null;
     state.adBusy = false;
     state.over = false;
@@ -165,6 +261,11 @@
   document.querySelectorAll('[data-dir]').forEach(function (btn) {
     btn.addEventListener('click', function () { doMove(btn.getAttribute('data-dir')); });
   });
+  hintBtn.addEventListener('click', doHint);
+  document.getElementById('helpBtn').addEventListener('click', openTutorial);
+  document.getElementById('tutorialStart').addEventListener('click', closeTutorial);
+  document.getElementById('tutorialClose').addEventListener('click', closeTutorial);
+  tutorialModal.addEventListener('click', function (e) { if (e.target === this) closeTutorial(); });
 
   document.addEventListener('keydown', function (e) {
     if (anyModalOpen()) return;
@@ -208,5 +309,9 @@
   adClaimBtn.addEventListener('click', claimUndo);
   adModal.addEventListener('click', function (e) { if (e.target === this) closeAd(); });
 
+  buildEvolution();
   render();
+  var seenTutorial = false;
+  try { seenTutorial = localStorage.getItem(TUTORIAL_KEY) === '1'; } catch (e) {}
+  if (!seenTutorial) setTimeout(openTutorial, 260);
 })();

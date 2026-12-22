@@ -1,8 +1,8 @@
-/* 青禾互动 · 门店幸运大转盘 Demo */
+/* 青禾互动 · 门店幸运大转盘 Demo 2.0 */
 (function () {
   'use strict';
 
-  var STORAGE_KEY = 'qh_wheel_demo_v1';
+  var STORAGE_KEY = 'qh_wheel_demo_v2';
   var canvas = document.getElementById('wheelCanvas');
   if (!canvas) return;
   var ctx = canvas.getContext('2d');
@@ -16,7 +16,10 @@
   var brandNameEl = document.getElementById('brandName');
   var brandSubEl = document.getElementById('brandSub');
   var wheelLogo = document.getElementById('wheelLogo');
+  var cfgBrand = document.getElementById('cfgBrand');
+  var cfgChances = document.getElementById('cfgChances');
 
+  // stock：奖品库存；-1 表示不限量
   var PRESETS = [
     {
       id: 'tea',
@@ -29,12 +32,12 @@
       vars: { main: '#1f5a44', accent: '#ea7440', soft: '#c9e265', bg: '#fbf2df', text: '#1f5a44' },
       colors: ['#1f5a44', '#f8e8bd', '#ea7440', '#d5e886', '#2e7359', '#f4d5a3'],
       prizes: [
-        { label: '招牌免单', emoji: '🧋', name: '招牌果茶免单', desc: '凭券码到店可免费兑换一杯招牌果茶。', weight: 2, type: 'prize' },
-        { label: '第二杯半价', emoji: '🥤', name: '第二杯半价', desc: '凭券码到店购买两杯，第二杯享半价。', weight: 8, type: 'prize' },
-        { label: '5元券', emoji: '🎟️', name: '5 元无门槛券', desc: '凭券码到店消费立减 5 元，无门槛。', weight: 15, type: 'prize' },
-        { label: '小料免费', emoji: '🍮', name: '小料免费券', desc: '凭券码到店可免费加一份小料。', weight: 20, type: 'prize' },
-        { label: '再来一次', emoji: '🔄', name: '再来一次', desc: '手气不错，这次不消耗抽奖次数，再转一次吧。', weight: 10, type: 'again' },
-        { label: '谢谢参与', emoji: '🍃', name: '谢谢参与', desc: '这次没抽中，明天再来试试手气吧。', weight: 45, type: 'none' }
+        { label: '招牌免单', emoji: '🧋', name: '招牌果茶免单', desc: '凭券码到店可免费兑换一杯招牌果茶。', weight: 2, type: 'prize', stock: 2 },
+        { label: '第二杯半价', emoji: '🥤', name: '第二杯半价', desc: '凭券码到店购买两杯，第二杯享半价。', weight: 8, type: 'prize', stock: 10 },
+        { label: '5元券', emoji: '🎟️', name: '5 元无门槛券', desc: '凭券码到店消费立减 5 元，无门槛。', weight: 15, type: 'prize', stock: 30 },
+        { label: '小料免费', emoji: '🍮', name: '小料免费券', desc: '凭券码到店可免费加一份小料。', weight: 20, type: 'prize', stock: 30 },
+        { label: '再来一次', emoji: '🔄', name: '再来一次', desc: '手气不错，这次不消耗抽奖次数，再转一次吧。', weight: 10, type: 'again', stock: -1 },
+        { label: '谢谢参与', emoji: '🍃', name: '谢谢参与', desc: '这次没抽中，明天再来试试手气吧。', weight: 45, type: 'none', stock: -1 }
       ]
     },
     {
@@ -48,12 +51,12 @@
       vars: { main: '#7b4a24', accent: '#e58a3a', soft: '#f4d28e', bg: '#fbf0dd', text: '#6a3d1c' },
       colors: ['#7b4a24', '#f7e2b3', '#e58a3a', '#f3c779', '#9c6334', '#fae9c9'],
       prizes: [
-        { label: '蛋糕免单', emoji: '🎂', name: '6 寸蛋糕免单', desc: '凭券码到店可免费兑换一个 6 寸蛋糕（需提前 1 天预约）。', weight: 2, type: 'prize' },
-        { label: '买二送一', emoji: '🥐', name: '面包买二送一', desc: '凭券码到店购买面包，买二送一（价低者免单）。', weight: 10, type: 'prize' },
-        { label: '8元抵用券', emoji: '🎟️', name: '8 元抵用券', desc: '凭券码到店消费满 20 元立减 8 元。', weight: 18, type: 'prize' },
-        { label: '曲奇试吃', emoji: '🍪', name: '曲奇试吃券', desc: '凭券码到店可领取曲奇试吃装一份。', weight: 20, type: 'prize' },
-        { label: '再来一次', emoji: '🔄', name: '再来一次', desc: '这次不消耗抽奖次数，再转一次吧。', weight: 10, type: 'again' },
-        { label: '谢谢参与', emoji: '🥖', name: '谢谢参与', desc: '这次没抽中，明天再来试试手气吧。', weight: 40, type: 'none' }
+        { label: '蛋糕免单', emoji: '🎂', name: '6 寸蛋糕免单', desc: '凭券码到店可免费兑换一个 6 寸蛋糕（需提前 1 天预约）。', weight: 2, type: 'prize', stock: 2 },
+        { label: '买二送一', emoji: '🥐', name: '面包买二送一', desc: '凭券码到店购买面包，买二送一（价低者免单）。', weight: 10, type: 'prize', stock: 10 },
+        { label: '8元抵用券', emoji: '🎟️', name: '8 元抵用券', desc: '凭券码到店消费满 20 元立减 8 元。', weight: 18, type: 'prize', stock: 30 },
+        { label: '曲奇试吃', emoji: '🍪', name: '曲奇试吃券', desc: '凭券码到店可领取曲奇试吃装一份。', weight: 20, type: 'prize', stock: 30 },
+        { label: '再来一次', emoji: '🔄', name: '再来一次', desc: '这次不消耗抽奖次数，再转一次吧。', weight: 10, type: 'again', stock: -1 },
+        { label: '谢谢参与', emoji: '🥖', name: '谢谢参与', desc: '这次没抽中，明天再来试试手气吧。', weight: 40, type: 'none', stock: -1 }
       ]
     },
     {
@@ -67,12 +70,12 @@
       vars: { main: '#5c3a52', accent: '#d97a67', soft: '#d9e7bd', bg: '#f8efe9', text: '#4d2f45' },
       colors: ['#5c3a52', '#f7dfd6', '#d97a67', '#d9e7bd', '#7c526f', '#f3ead0'],
       prizes: [
-        { label: '单色免单', emoji: '💅', name: '单色美甲免单', desc: '凭券码到店可免费做一次单色美甲（需提前预约）。', weight: 2, type: 'prize' },
-        { label: '款式8折', emoji: '✨', name: '款式 8 折券', desc: '凭券码到店做款式美甲可享 8 折优惠。', weight: 10, type: 'prize' },
-        { label: '20元券', emoji: '🎟️', name: '20 元抵用券', desc: '凭券码到店消费满 100 元立减 20 元。', weight: 18, type: 'prize' },
-        { label: '手护体验', emoji: '🧴', name: '手部护理体验券', desc: '凭券码到店可体验一次基础手部护理。', weight: 18, type: 'prize' },
-        { label: '再来一次', emoji: '🔄', name: '再来一次', desc: '这次不消耗抽奖次数，再转一次吧。', weight: 10, type: 'again' },
-        { label: '谢谢参与', emoji: '🌿', name: '谢谢参与', desc: '这次没抽中，明天再来试试手气吧。', weight: 42, type: 'none' }
+        { label: '单色免单', emoji: '💅', name: '单色美甲免单', desc: '凭券码到店可免费做一次单色美甲（需提前预约）。', weight: 2, type: 'prize', stock: 2 },
+        { label: '款式8折', emoji: '✨', name: '款式 8 折券', desc: '凭券码到店做款式美甲可享 8 折优惠。', weight: 10, type: 'prize', stock: 10 },
+        { label: '20元券', emoji: '🎟️', name: '20 元抵用券', desc: '凭券码到店消费满 100 元立减 20 元。', weight: 18, type: 'prize', stock: 20 },
+        { label: '手护体验', emoji: '🧴', name: '手部护理体验券', desc: '凭券码到店可体验一次基础手部护理。', weight: 18, type: 'prize', stock: 20 },
+        { label: '再来一次', emoji: '🔄', name: '再来一次', desc: '这次不消耗抽奖次数，再转一次吧。', weight: 10, type: 'again', stock: -1 },
+        { label: '谢谢参与', emoji: '🌿', name: '谢谢参与', desc: '这次没抽中，明天再来试试手气吧。', weight: 42, type: 'none', stock: -1 }
       ]
     }
   ];
@@ -85,8 +88,11 @@
   var rotation = 0.35;
   var spinning = false;
 
-  function defaultPresetState() {
-    return { chances: 3, history: [] };
+  function initialStock(p) {
+    return p.prizes.map(function (x) { return typeof x.stock === 'number' ? x.stock : -1; });
+  }
+  function defaultPresetState(p) {
+    return { chances: 3, chancesMax: 3, brandOverride: '', history: [], stock: initialStock(p) };
   }
   function loadState() {
     var fallback = { presetId: 'tea', day: today, byPreset: {} };
@@ -95,7 +101,11 @@
       if (!raw || typeof raw !== 'object') return fallback;
       if (!raw.byPreset) raw.byPreset = {};
       if (raw.day !== today) {
-        Object.keys(raw.byPreset).forEach(function (k) { raw.byPreset[k].chances = 3; });
+        Object.keys(raw.byPreset).forEach(function (k) {
+          var ps = raw.byPreset[k];
+          if (ps && typeof ps.chancesMax === 'number') ps.chances = ps.chancesMax;
+          else if (ps) ps.chances = 3;
+        });
         raw.day = today;
       }
       return raw;
@@ -110,10 +120,15 @@
     return PRESETS[0];
   }
   function currentPS() {
-    if (!state.byPreset[presetId]) state.byPreset[presetId] = defaultPresetState();
-    if (typeof state.byPreset[presetId].chances !== 'number') state.byPreset[presetId].chances = 3;
-    if (!Array.isArray(state.byPreset[presetId].history)) state.byPreset[presetId].history = [];
-    return state.byPreset[presetId];
+    var p = preset();
+    if (!state.byPreset[presetId]) state.byPreset[presetId] = defaultPresetState(p);
+    var ps = state.byPreset[presetId];
+    if (typeof ps.chances !== 'number') ps.chances = 3;
+    if (typeof ps.chancesMax !== 'number') ps.chancesMax = 3;
+    if (typeof ps.brandOverride !== 'string') ps.brandOverride = '';
+    if (!Array.isArray(ps.history)) ps.history = [];
+    if (!Array.isArray(ps.stock) || ps.stock.length !== p.prizes.length) ps.stock = initialStock(p);
+    return ps;
   }
 
   /* ---------- 绘制转盘 ---------- */
@@ -139,7 +154,6 @@
     var seg = (Math.PI * 2) / n;
     ctx.clearRect(0, 0, SIZE, SIZE);
 
-    // 外圈底盘
     ctx.save();
     ctx.shadowColor = 'rgba(20, 62, 47, 0.22)';
     ctx.shadowBlur = 26;
@@ -155,7 +169,6 @@
     ctx.fillStyle = '#fffdf8';
     ctx.fill();
 
-    // 外圈灯点
     var dots = 28;
     for (var d = 0; d < dots; d++) {
       var a = (d / dots) * Math.PI * 2 + rotation * 0.12;
@@ -167,15 +180,13 @@
       ctx.fill();
     }
 
-    // 扇区
     for (var i = 0; i < n; i++) {
       var center = -Math.PI / 2 + rotation + i * seg;
       var start = center - seg / 2;
-      var end = center + seg / 2;
       var color = p.colors[i % p.colors.length];
       ctx.beginPath();
       ctx.moveTo(CX, CY);
-      ctx.arc(CX, CY, SECTOR_R, start, end);
+      ctx.arc(CX, CY, SECTOR_R, start, center + seg / 2);
       ctx.closePath();
       ctx.fillStyle = color;
       ctx.fill();
@@ -183,7 +194,6 @@
       ctx.strokeStyle = 'rgba(255, 253, 248, 0.92)';
       ctx.stroke();
 
-      // 扇区内容（径向朝外）
       ctx.save();
       ctx.translate(CX, CY);
       ctx.rotate(center + Math.PI / 2);
@@ -197,14 +207,12 @@
       ctx.restore();
     }
 
-    // 内圈装饰
     ctx.beginPath();
     ctx.arc(CX, CY, SECTOR_R, 0, Math.PI * 2);
     ctx.lineWidth = 8;
     ctx.strokeStyle = 'rgba(255, 253, 248, 0.9)';
     ctx.stroke();
 
-    // 中心底盘（实际按钮由 CSS 覆盖在上方）
     ctx.beginPath();
     ctx.arc(CX, CY, 118, 0, Math.PI * 2);
     ctx.fillStyle = '#fffdf8';
@@ -221,18 +229,28 @@
   }
 
   /* ---------- 界面渲染 ---------- */
+  function displayBrand() {
+    var p = preset();
+    var ps = currentPS();
+    return (ps.brandOverride && ps.brandOverride.trim()) || p.brand;
+  }
+
   function applyTheme() {
     var p = preset();
+    var ps = currentPS();
+    var brand = displayBrand();
     stage.style.setProperty('--st-main', p.vars.main);
     stage.style.setProperty('--st-accent', p.vars.accent);
     stage.style.setProperty('--st-soft', p.vars.soft);
     stage.style.setProperty('--st-bg', p.vars.bg);
     stage.style.setProperty('--st-text', p.vars.text);
-    brandNameEl.textContent = p.brand;
+    brandNameEl.textContent = brand;
     brandSubEl.textContent = p.sub;
-    wheelLogo.textContent = p.logo;
+    wheelLogo.textContent = brand.charAt(0) || p.logo;
     document.getElementById('stageTitle').textContent = p.title;
     document.title = p.title + ' Demo · 青禾互动';
+    cfgBrand.value = brand;
+    cfgChances.value = ps.chancesMax;
   }
 
   function renderPresets() {
@@ -248,7 +266,7 @@
         state.presetId = presetId;
         saveState();
         renderAll();
-        window.QH && window.QH.toast('已切换到「' + p.brand + '」场景');
+        window.QH && window.QH.toast('已切换到「' + displayBrand() + '」场景');
       });
       presetRow.appendChild(b);
     });
@@ -256,13 +274,17 @@
 
   function renderPrizes() {
     var p = preset();
+    var ps = currentPS();
     prizeList.innerHTML = '';
     var total = p.prizes.reduce(function (s, x) { return s + x.weight; }, 0);
-    p.prizes.forEach(function (x) {
+    p.prizes.forEach(function (x, i) {
+      var stock = ps.stock[i];
+      var out = x.type === 'prize' && stock === 0;
+      var stockText = x.type === 'prize' ? (out ? '已抽完' : '剩 ' + stock) : '不限';
       var row = document.createElement('div');
-      row.className = 'prize-row';
+      row.className = 'prize-row' + (out ? ' out' : '');
       row.innerHTML = '<span class="p-name"><span>' + x.emoji + '</span>' + escapeHtml(x.name) + '</span>' +
-        '<span class="p-prob">' + (x.weight / total * 100).toFixed(0) + '%</span>';
+        '<span class="p-prob">' + (x.weight / total * 100).toFixed(0) + '% · ' + stockText + '</span>';
       prizeList.appendChild(row);
     });
   }
@@ -277,22 +299,35 @@
       historyList.appendChild(li);
       return;
     }
-    ps.history.slice(0, 5).forEach(function (h) {
+    ps.history.slice(0, 5).forEach(function (h, idx) {
       var li = document.createElement('li');
-      var left = document.createElement('span');
-      left.innerHTML = h.emoji + ' <b>' + escapeHtml(h.name) + '</b>';
-      var right = document.createElement('span');
-      right.className = 'muted';
-      right.textContent = h.code ? h.code + ' · ' + h.time : h.time;
-      li.appendChild(left);
-      li.appendChild(right);
+      li.innerHTML = '<span class="h-left"><span class="h-emoji">' + h.emoji + '</span><span><b>' + escapeHtml(h.name) + '</b><small>' + (h.time || '') + '</small></span></span>';
+      if (h.code) {
+        var right = document.createElement('span');
+        right.className = 'h-right';
+        right.innerHTML = '<code class="h-code">' + escapeHtml(h.code) + '</code>';
+        var btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'redeem-btn' + (h.used ? ' used' : '');
+        btn.textContent = h.used ? '已核销' : '模拟核销';
+        btn.disabled = !!h.used;
+        btn.addEventListener('click', function () {
+          if (h.used) return;
+          h.used = true;
+          saveState();
+          renderHistory();
+          window.QH && window.QH.toast('已模拟核销：' + h.code);
+        });
+        right.appendChild(btn);
+        li.appendChild(right);
+      }
       historyList.appendChild(li);
     });
   }
 
   function updateChanceUI() {
     var ps = currentPS();
-    chanceLabel.textContent = ps.chances > 0 ? '今日剩余 ' + ps.chances + ' 次' : '今日次数已用完';
+    chanceLabel.textContent = ps.chances > 0 ? '今日剩余 ' + ps.chances + ' / ' + ps.chancesMax + ' 次' : '今日次数已用完';
     if (spinning) {
       spinBtn.disabled = true;
       spinBtn.firstChild.nodeValue = '转动中';
@@ -320,15 +355,21 @@
   }
 
   /* ---------- 抽奖逻辑 ---------- */
-  function pickPrize(p) {
+  function pickPrize(p, ps) {
+    var candidates = [];
     var total = 0;
-    p.prizes.forEach(function (x) { total += x.weight; });
+    p.prizes.forEach(function (x, i) {
+      if (x.type === 'prize' && ps.stock[i] === 0) return;
+      candidates.push(i);
+      total += x.weight;
+    });
     var r = Math.random() * total;
-    for (var i = 0; i < p.prizes.length; i++) {
-      r -= p.prizes[i].weight;
-      if (r < 0) return i;
+    for (var k = 0; k < candidates.length; k++) {
+      var idx = candidates[k];
+      r -= p.prizes[idx].weight;
+      if (r < 0) return idx;
     }
-    return p.prizes.length - 1;
+    return candidates[candidates.length - 1];
   }
   function easeOutQuart(t) { return 1 - Math.pow(1 - t, 4); }
   function makeCode(prefix) {
@@ -359,7 +400,7 @@
     ps.chances -= 1;
     updateChanceUI();
 
-    var idx = pickPrize(p);
+    var idx = pickPrize(p, ps);
     var prize = p.prizes[idx];
     var n = p.prizes.length;
     var seg = (Math.PI * 2) / n;
@@ -391,20 +432,25 @@
   function finishSpin(idx, prize) {
     var p = preset();
     var ps = currentPS();
-    if (prize.type === 'again') ps.chances += 1;
-    var code = prize.type === 'prize' ? makeCode(p.prefix) : '';
+    if (prize.type === 'again') ps.chances = Math.min(ps.chancesMax, ps.chances + 1);
+    var code = '';
+    if (prize.type === 'prize') {
+      if (ps.stock[idx] > 0) ps.stock[idx] -= 1;
+      code = makeCode(p.prefix);
+    }
     ps.history.unshift({
       name: prize.name,
       emoji: prize.emoji,
       code: code,
-      time: nowTime()
+      time: nowTime(),
+      used: false
     });
     if (ps.history.length > 20) ps.history.length = 20;
     saveState();
+    renderPrizes();
     renderHistory();
     updateChanceUI();
 
-    // 弹窗
     document.getElementById('resultEmoji').textContent = prize.emoji;
     document.getElementById('resultTitle').textContent = prize.type === 'none' ? '差一点点' : (prize.type === 'again' ? '再来一次！' : '恭喜中奖');
     var desc = prize.desc;
@@ -457,6 +503,29 @@
     }
   }
 
+  /* ---------- 商家配置 ---------- */
+  cfgBrand.addEventListener('input', function () {
+    var ps = currentPS();
+    var val = cfgBrand.value.trim();
+    ps.brandOverride = val;
+    saveState();
+    brandNameEl.textContent = val || preset().brand;
+    wheelLogo.textContent = (val || preset().brand).charAt(0);
+  });
+  cfgChances.addEventListener('change', function () {
+    if (spinning) { cfgChances.value = currentPS().chancesMax; return; }
+    var ps = currentPS();
+    var v = parseInt(cfgChances.value, 10);
+    if (isNaN(v)) v = 3;
+    v = Math.max(1, Math.min(9, v));
+    ps.chancesMax = v;
+    ps.chances = v;
+    saveState();
+    cfgChances.value = v;
+    updateChanceUI();
+    window.QH && window.QH.toast('每日次数已改为 ' + v + ' 次（已重置当前次数）');
+  });
+
   /* ---------- 事件绑定 ---------- */
   spinBtn.addEventListener('click', spin);
   document.getElementById('modalClose').addEventListener('click', closeModal);
@@ -469,12 +538,11 @@
   });
   document.getElementById('resetBtn').addEventListener('click', function () {
     if (spinning) return;
-    state.byPreset[presetId] = defaultPresetState();
+    state.byPreset[presetId] = defaultPresetState(preset());
     saveState();
-    renderHistory();
-    updateChanceUI();
+    renderAll();
     closeModal();
-    window.QH && window.QH.toast('已重置本场景的演示次数与记录');
+    window.QH && window.QH.toast('已重置本场景的次数、库存与记录');
   });
 
   renderAll();

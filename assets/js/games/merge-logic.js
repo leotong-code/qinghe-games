@@ -32,24 +32,30 @@
     return out;
   }
 
-  function addRandom(board) {
+  function randomLevel(rng) {
+    var rnd = rng || Math.random;
+    return rnd() < 0.9 ? 1 : 2;
+  }
+
+  function placeTile(board, level, rng) {
     var empty = emptyIndices(board);
     if (!empty.length) return -1;
-    var idx = empty[Math.floor(Math.random() * empty.length)];
-    var value = Math.random() < 0.9 ? 1 : 2;
-    board[idx] = value;
+    var rnd = rng || Math.random;
+    var idx = empty[Math.floor(rnd() * empty.length)];
+    board[idx] = level;
     return idx;
+  }
+
+  function addRandom(board) {
+    return placeTile(board, randomLevel(), Math.random);
   }
 
   function newGame(randomFn) {
     var rnd = randomFn || Math.random;
     var board = createBoard();
     // 初始放两个 1 级（或小概率 2 级）
-    for (var k = 0; k < 2; k++) {
-      var empty = emptyIndices(board);
-      var idx = empty[Math.floor(rnd() * empty.length)];
-      board[idx] = rnd() < 0.9 ? 1 : 2;
-    }
+    placeTile(board, randomLevel(rnd), rnd);
+    placeTile(board, randomLevel(rnd), rnd);
     return board;
   }
 
@@ -113,22 +119,34 @@
   /* 完整一步：滑动、计分、按需生成新块 */
   function move(board, dir, options) {
     var opts = options || {};
+    var rnd = opts.random || Math.random;
     var res = slide(board, dir);
     if (!res.moved) {
       return { board: board, moved: false, gained: 0, merges: [], spawn: -1, maxMergedLevel: 0 };
     }
     var spawn = -1;
+    var spawnLevel = 0;
     if (opts.spawn !== false) {
-      var empty = emptyIndices(res.board);
-      if (empty.length) {
-        var rnd = opts.random || Math.random;
-        var idx = empty[Math.floor(rnd() * empty.length)];
-        res.board[idx] = rnd() < 0.9 ? 1 : 2;
-        spawn = idx;
-      }
+      spawnLevel = opts.level || randomLevel(rnd);
+      spawn = placeTile(res.board, spawnLevel, rnd);
     }
     res.spawn = spawn;
+    res.spawnLevel = spawnLevel;
     return res;
+  }
+
+  /* 找出任意一对相邻且相同的果茶块，用于提示 */
+  function findHint(board) {
+    for (var r = 0; r < SIZE; r++) {
+      for (var c = 0; c < SIZE; c++) {
+        var idx = r * SIZE + c;
+        var v = board[idx];
+        if (!v) continue;
+        if (c + 1 < SIZE && board[idx + 1] === v) return [idx, idx + 1];
+        if (r + 1 < SIZE && board[idx + SIZE] === v) return [idx, idx + SIZE];
+      }
+    }
+    return null;
   }
 
   function hasMoves(board) {
@@ -155,9 +173,12 @@
     MAX_LEVEL: MAX_LEVEL,
     createBoard: createBoard,
     newGame: newGame,
+    randomLevel: randomLevel,
+    placeTile: placeTile,
     addRandom: addRandom,
     slide: slide,
     move: move,
+    findHint: findHint,
     hasMoves: hasMoves,
     maxLevel: maxLevel,
     lineIndices: lineIndices
