@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>门店抽奖转盘 Demo · 青禾互动</title>
+<meta name="description" content="可玩的小游戏 Demo：门店幸运大转盘，支持品牌换肤、奖项与概率配置、核销码、每日次数。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/demo.css">
+</head>
+<body class="demo-page">
+<header class="demo-header">
+  <div class="container demo-header-inner">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1f5a44"/><path d="M12 30c7-1 12-4.6 15.4-10.2C29.7 16.2 31 12.6 31 8.5c-5.2.2-9.4 1.7-12.5 4.6C14.2 17 12.5 22.4 12 30Z" fill="#c9e265"/><path d="M13 34c4.4-4.6 8.9-7.8 14.4-10.2" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="35" cy="34" r="3.2" fill="#ea7440"/></svg>
+      <span class="brand-text"><span class="brand-name">青禾互动</span><span class="brand-sub">Cocos 小游戏 · 开发 / 上架 / 维护</span></span>
+    </a>
+    <a class="back-link" href="../index.html#demos">← 返回作品集</a>
+  </div>
+</header>
+
+<main class="demo-shell">
+  <div class="container">
+    <div class="demo-layout">
+      <section class="stage-card wheel-stage" id="wheelStage" aria-label="幸运转盘互动演示">
+        <div class="stage-head">
+          <h1 id="stageTitle">门店幸运大转盘</h1>
+          <span class="pill pill-orange">模板改造 Demo</span>
+        </div>
+        <div class="wheel-brand">
+          <div class="wheel-brand-main">
+            <div class="wheel-logo" id="wheelLogo" aria-hidden="true">禾</div>
+            <div>
+              <div class="wheel-brand-name" id="brandName">青禾茶铺</div>
+              <div class="wheel-brand-sub" id="brandSub">秋日新品 · 幸运转盘</div>
+            </div>
+          </div>
+          <div class="wheel-chance" id="chanceLabel">今日剩余 3 次</div>
+        </div>
+        <div class="wheel-wrap">
+          <div class="wheel-pointer" aria-hidden="true"></div>
+          <canvas id="wheelCanvas" width="800" height="800" role="img" aria-label="抽奖转盘"></canvas>
+          <button class="spin-btn" id="spinBtn" type="button">开始抽奖<small id="spinSub">点我转一下</small></button>
+        </div>
+        <div class="wheel-footer">
+          <span class="hint">演示数据保存在本机 · 每一天可抽 3 次</span>
+          <button class="link-btn" id="resetBtn" type="button">重置演示</button>
+        </div>
+        <div class="wheel-history" aria-live="polite">
+          <h3>本机抽奖记录</h3>
+          <ul id="historyList"></ul>
+        </div>
+      </section>
+
+      <aside class="demo-info">
+        <div class="panel-card">
+          <span class="eyebrow">Demo 01 · 商家互动</span>
+          <h2>把门店活动做成一个能转发的抽奖小游戏</h2>
+          <p>这是「模板改造」类项目的可玩原型：保留成熟的转盘玩法，换成你的品牌色、文案、奖项、概率和核销码，几天内就能上线使用。</p>
+
+          <h3>切换演示场景</h3>
+          <div class="preset-row" id="presetRow" role="group" aria-label="切换演示场景"></div>
+
+          <h3>奖项与概率（演示）</h3>
+          <div class="prize-list" id="prizeList"></div>
+        </div>
+
+        <div class="panel-card">
+          <h3>可以改成你的</h3>
+          <ul class="info-list">
+            <li>品牌名、LOGO、主题色、活动标题与分享文案</li>
+            <li>奖项名称、库存、中奖概率、每人每日次数</li>
+            <li>核销码前缀、活动时间、活动规则与门店地址</li>
+            <li>按钮与结果页文案，可加「再来一次」或「谢谢参与」</li>
+          </ul>
+          <h3>这类项目通常怎么收</h3>
+          <ul class="info-list">
+            <li>模板改造：1999～4999 元，约 3～7 天</li>
+            <li>需要重做页面、加会员/后台：走轻定制</li>
+            <li class="no">不承诺活动效果与参与人数，不做刷量</li>
+          </ul>
+          <div class="demo-actions">
+            <a class="btn btn-primary btn-sm" href="../tools/estimator.html?type=marketing">估算我的同款报价 →</a>
+            <a class="btn btn-ghost btn-sm" href="../services.html#template">查看模板改造范围</a>
+          </div>
+          <p class="demo-note">演示为 H5 可玩原型，正式项目按 Cocos Creator 工程交付，可打包为微信/抖音小游戏或 H5 活动页。</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="resultModal" role="dialog" aria-modal="true" aria-labelledby="resultTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="modalClose" type="button" aria-label="关闭">×</button>
+    <span class="win-emoji" id="resultEmoji">🎉</span>
+    <h3 id="resultTitle">恭喜中奖</h3>
+    <p id="resultDesc"></p>
+    <div class="coupon-code" id="couponCode" hidden></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-block" id="againBtn" type="button">再抽一次</button>
+      <button class="btn btn-ghost btn-block" id="copyCouponBtn" type="button" hidden>复制券码</button>
+      <button class="btn btn-ghost btn-block" id="closeResultBtn" type="button">收下，关闭</button>
+    </div>
+  </div>
+</div>
+<div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/games/lucky-wheel.js"></script>
+</body>
+</html>

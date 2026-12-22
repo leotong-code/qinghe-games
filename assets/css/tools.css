@@ -1,0 +1,131 @@
+/* =========================================================
+   青禾互动 · 工具页（估价器 / 自检清单 / 需求表）
+   ========================================================= */
+.tool-page {
+  background:
+    radial-gradient(760px 420px at 92% -6%, rgba(201, 226, 101, .38), transparent 65%),
+    radial-gradient(600px 380px at -6% 22%, rgba(234, 116, 64, .1), transparent 62%),
+    var(--paper);
+}
+.tool-shell { padding: 30px 0 52px; }
+.tool-head { margin-bottom: 22px; }
+.tool-head h1 { font-family: var(--font-display); font-size: clamp(28px, 4vw, 44px); color: var(--green-deep); line-height: 1.15; }
+.tool-head p { margin-top: 10px; color: var(--muted); font-size: 14.5px; max-width: 680px; line-height: 1.75; }
+.tool-card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px; box-shadow: var(--shadow-sm); }
+.tool-block { padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px dashed var(--line); }
+.tool-block:last-child { border-bottom: 0; padding-bottom: 0; margin-bottom: 0; }
+.tool-block-title { display: flex; align-items: baseline; gap: 8px; font-family: var(--font-display); font-weight: 800; font-size: 19px; color: var(--green-deep); margin-bottom: 4px; }
+.tool-block-title .idx { font-family: var(--font-body); font-size: 11px; font-weight: 700; letter-spacing: .08em; color: var(--orange); }
+.tool-block-desc { font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+
+.option-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 9px; }
+.option-grid.cols-3 { grid-template-columns: repeat(3, 1fr); }
+.option-card {
+  position: relative; display: flex; flex-direction: column; gap: 3px; padding: 12px 14px;
+  border: 1.5px solid var(--line); border-radius: 14px; background: rgba(255,253,248,.8);
+  cursor: pointer; transition: all .15s ease; user-select: none;
+}
+.option-card input { position: absolute; opacity: 0; pointer-events: none; }
+.option-card:hover { border-color: rgba(31,90,68,.45); }
+.option-card:has(input:checked) { border-color: var(--green); background: #f3f8e7; box-shadow: 0 0 0 2px rgba(31,90,68,.1); }
+.option-card:has(input:focus-visible) { box-shadow: 0 0 0 3px rgba(31,90,68,.22); }
+.option-card b { font-size: 14px; color: var(--green-deep); font-weight: 700; display: flex; align-items: center; gap: 6px; }
+.option-card small { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+.option-card .opt-price { font-size: 11.5px; color: var(--orange); font-weight: 700; }
+.check-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.check-chip {
+  display: flex; align-items: flex-start; gap: 8px; border: 1px solid var(--line); background: rgba(255,253,248,.8);
+  border-radius: 12px; padding: 10px 11px; cursor: pointer; font-size: 12.5px; line-height: 1.5; transition: all .15s ease;
+}
+.check-chip input { margin-top: 3px; accent-color: var(--green); width: 15px; height: 15px; flex-shrink: 0; }
+.check-chip:has(input:checked) { border-color: var(--green); background: #f3f8e7; }
+.check-chip b { display: block; font-size: 13px; color: var(--ink); font-weight: 600; }
+.check-chip small { color: var(--muted); font-size: 11px; }
+.check-chip .add { color: var(--orange); font-weight: 700; font-size: 11px; }
+
+.result-box .r-price.range { font-size: 30px; letter-spacing: -0.01em; }
+.result-box .r-tagline { font-size: 13px; color: rgba(255,255,255,.8); margin-top: 4px; }
+.result-box .pay-mode { display: inline-block; font-size: 11px; background: rgba(201,226,101,.18); color: var(--lime); border-radius: 999px; padding: 3px 9px; margin-top: 6px; }
+.summary-area {
+  width: 100%; min-height: 150px; margin-top: 8px; border-radius: 12px; border: 1px solid rgba(255,255,255,.16);
+  background: rgba(255,255,255,.08); color: #fff; padding: 10px 12px; font-size: 12px; line-height: 1.65;
+  resize: vertical; outline: none;
+}
+.summary-area::placeholder { color: rgba(255,255,255,.45); }
+.result-box .btn-lime { margin-top: 8px; }
+.result-box .btn-ghost { border-color: rgba(255,255,255,.28); color: #fff; }
+.result-box .btn-ghost:hover { background: rgba(255,255,255,.1); }
+
+/* 清单工具 */
+.tabs { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 14px; }
+.tab-btn {
+  padding: 8px 14px; border-radius: 999px; border: 1px solid var(--line-strong); background: var(--card);
+  font-size: 13px; font-weight: 600; color: var(--ink-2); transition: all .15s ease;
+}
+.tab-btn:hover { border-color: var(--green); }
+.tab-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+.progress-wrap { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; }
+.progress-track { flex: 1; height: 9px; border-radius: 999px; background: rgba(31,90,68,.1); overflow: hidden; }
+.progress-fill { display: block; height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--green), #7ba553); transition: width .3s ease; }
+.progress-num { font-size: 12.5px; font-weight: 700; color: var(--green-deep); white-space: nowrap; }
+.checklist { display: flex; flex-direction: column; gap: 8px; }
+.check-item {
+  display: flex; align-items: flex-start; gap: 11px; padding: 12px 14px; border: 1px solid var(--line);
+  border-radius: 14px; background: rgba(255,253,248,.78); cursor: pointer; transition: all .15s ease;
+}
+.check-item:hover { border-color: rgba(31,90,68,.4); }
+.check-item input { width: 18px; height: 18px; margin-top: 2px; accent-color: var(--green); flex-shrink: 0; cursor: pointer; }
+.check-item .ci-body { flex: 1; min-width: 0; }
+.check-item .ci-title { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 14px; font-weight: 600; color: var(--ink); line-height: 1.45; }
+.check-item .ci-desc { font-size: 12px; color: var(--muted); line-height: 1.65; margin-top: 2px; }
+.check-item .ci-tag { font-size: 10px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: var(--orange-soft); color: #a44417; white-space: nowrap; }
+.check-item .ci-tag.must { background: rgba(210,87,59,.13); color: #b4442c; }
+.check-item .ci-tag.opt { background: rgba(31,90,68,.08); color: var(--green); }
+.check-item:has(input:checked) { background: #f5f9ec; border-color: rgba(31,90,68,.35); }
+.check-item:has(input:checked) .ci-title { color: var(--green-deep); }
+.checklist-group-title { font-size: 12px; font-weight: 700; letter-spacing: .07em; color: var(--muted); margin: 14px 0 2px; }
+.checklist-group-title:first-child { margin-top: 0; }
+.tool-tip { font-size: 12px; color: var(--muted); line-height: 1.75; margin-top: 12px; padding: 12px 14px; background: rgba(31,90,68,.045); border-radius: 12px; }
+.tool-tip a { color: var(--green); border-bottom: 1px dashed rgba(31,90,68,.4); }
+.platform-notes { display: flex; flex-direction: column; gap: 8px; }
+.platform-notes li { position: relative; padding-left: 16px; font-size: 12.5px; color: var(--ink-2); line-height: 1.65; }
+.platform-notes li::before { content: ""; position: absolute; left: 0; top: .7em; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+
+/* 维护方案卡 */
+.plan-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+.plan-card { border: 1.5px solid var(--line); border-radius: 16px; padding: 14px; background: rgba(255,253,248,.82); position: relative; }
+.plan-card.featured { border-color: var(--green); background: #f3f8e7; }
+.plan-card .pc-name { font-size: 13px; font-weight: 700; color: var(--green-deep); display: flex; align-items: center; gap: 6px; }
+.plan-card .pc-price { font-family: var(--font-display); font-weight: 800; font-size: 24px; color: var(--orange); margin: 4px 0 2px; line-height: 1.2; }
+.plan-card .pc-price small { font-family: var(--font-body); font-size: 11px; font-weight: 500; color: var(--muted); }
+.plan-card ul { display: flex; flex-direction: column; gap: 4px; font-size: 11.5px; color: var(--muted); line-height: 1.55; margin-top: 8px; }
+.plan-card li::before { content: "· "; color: var(--green); font-weight: 700; }
+.plan-card .pc-badge { position: absolute; top: -9px; right: 10px; font-size: 10px; background: var(--green); color: #fff; padding: 2px 8px; border-radius: 999px; }
+
+/* 文档页 */
+.doc-page { max-width: 900px; margin: 0 auto; }
+.doc-page .card { padding: 30px; }
+.doc-page h2 { font-family: var(--font-display); font-size: 24px; color: var(--green-deep); margin: 24px 0 10px; }
+.doc-page h3 { font-size: 16px; color: var(--green-deep); margin: 18px 0 8px; }
+.doc-page p, .doc-page li { font-size: 14px; color: var(--ink-2); line-height: 1.8; }
+.doc-page ul { list-style: disc; padding-left: 22px; margin: 8px 0; }
+.doc-page ol { list-style: decimal; padding-left: 22px; margin: 8px 0; }
+.doc-page table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 13px; }
+.doc-page th, .doc-page td { border: 1px solid var(--line); padding: 9px 11px; text-align: left; vertical-align: top; }
+.doc-page th { background: rgba(31,90,68,.05); }
+
+@media (max-width: 760px) {
+  .option-grid, .option-grid.cols-3, .check-grid, .plan-grid { grid-template-columns: 1fr 1fr; }
+  .plan-grid { grid-template-columns: 1fr; }
+  .tool-card { padding: 18px; }
+  .result-box { padding: 20px; }
+  .result-box .r-price.range { font-size: 26px; }
+}
+@media (max-width: 480px) {
+  .option-grid, .option-grid.cols-3, .check-grid { grid-template-columns: 1fr; }
+}
+
+/* 维护方案选中态 */
+.plan-card { cursor: pointer; transition: border-color .15s ease, box-shadow .15s ease, background .15s ease; }
+.plan-card:hover { border-color: rgba(31,90,68,.45); }
+.plan-card:has(input:checked) { border-color: var(--green); background: #f3f8e7; box-shadow: 0 0 0 2px rgba(31,90,68,.1); }

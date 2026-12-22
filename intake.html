@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>需求表 · 青禾互动</title>
+<meta name="description" content="填写小游戏项目需求表，生成结构化需求摘要，便于快速沟通和报价。">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="stylesheet" href="assets/css/demo.css">
+<link rel="stylesheet" href="assets/css/tools.css">
+</head>
+<body class="tool-page">
+<header class="demo-header">
+  <div class="container demo-header-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1f5a44"/><path d="M12 30c7-1 12-4.6 15.4-10.2C29.7 16.2 31 12.6 31 8.5c-5.2.2-9.4 1.7-12.5 4.6C14.2 17 12.5 22.4 12 30Z" fill="#c9e265"/><path d="M13 34c4.4-4.6 8.9-7.8 14.4-10.2" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="35" cy="34" r="3.2" fill="#ea7440"/></svg>
+      <span class="brand-text"><span class="brand-name">青禾互动</span><span class="brand-sub">Cocos 小游戏 · 开发 / 上架 / 维护</span></span>
+    </a>
+    <a class="back-link" href="index.html">← 返回作品集</a>
+  </div>
+</header>
+
+<main class="tool-shell">
+  <div class="container">
+    <div class="tool-head">
+      <span class="eyebrow">项目需求表</span>
+      <h1>把想法说清楚，报价才有意义</h1>
+      <p>填完后点「生成需求摘要」，复制发到闲鱼私信即可。信息不用一次写得很完整，不确定的地方写“待沟通”。我们不会在网页上保存你填写的内容。</p>
+    </div>
+
+    <div class="tool-layout">
+      <form class="tool-card" id="intakeForm" autocomplete="off">
+        <div class="tool-block">
+          <div class="tool-block-title"><span class="idx">01</span>基本信息</div>
+          <div class="form-grid">
+            <div class="field"><label for="clientName">怎么称呼你</label><input id="clientName" type="text" placeholder="例如：王老板 / 李同学"></div>
+            <div class="field"><label for="brand">门店 / 品牌 / 项目名称</label><input id="brand" type="text" placeholder="例如：青禾茶铺"></div>
+            <div class="field"><label for="contact">联系方式 <small>闲鱼昵称或微信</small></label><input id="contact" type="text" placeholder="方便后续沟通"></div>
+            <div class="field"><label for="city">所在城市 <small>选填</small></label><input id="city" type="text" placeholder="例如：杭州"></div>
+          </div>
+        </div>
+
+        <div class="tool-block">
+          <div class="tool-block-title"><span class="idx">02</span>项目类型与用途</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="projectType">服务类型</label>
+              <select id="projectType">
+                <option value="">请选择</option>
+                <option>需求诊断 / 方案</option>
+                <option>上架协助 / 提审</option>
+                <option>源码二开 / 救急</option>
+                <option>模板改造</option>
+                <option>轻定制小游戏</option>
+                <option>维护包</option>
+                <option>从零定制</option>
+                <option>还不确定，想先聊聊</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="usage">主要用途</label>
+              <select id="usage">
+                <option value="">请选择</option>
+                <option>门店活动 / 会员互动</option>
+                <option>品牌宣传 / 活动传播</option>
+                <option>员工培训 / 考核</option>
+                <option>教学 / 练习</option>
+                <option>做一款休闲小游戏上架</option>
+                <option>已有项目需要修复 / 二开</option>
+                <option>其他</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-block">
+          <div class="tool-block-title"><span class="idx">03</span>上线平台与现有素材</div>
+          <p class="tool-block-desc">平台可多选；个人主体在企业平台上的上架能力有限，我们会在沟通时帮你确认。</p>
+          <div class="check-grid" id="intakePlatforms"></div>
+          <div style="height:10px"></div>
+          <div class="check-grid" id="intakeAssets"></div>
+        </div>
+
+        <div class="tool-block">
+          <div class="tool-block-title"><span class="idx">04</span>玩法与功能</div>
+          <div class="form-grid">
+            <div class="field full">
+              <label for="features">你想做/要改什么功能 <small>越具体越好</small></label>
+              <textarea id="features" placeholder="例如：转盘抽奖，3 个奖项 + 谢谢参与；需要核销码；每人每天 2 次；换成我们的品牌色和 Logo。"></textarea>
+            </div>
+            <div class="field full">
+              <label for="reference">参考案例 / 竞品链接 <small>选填</small></label>
+              <textarea id="reference" placeholder="可以放小游戏名称、链接、截图说明，或“没有参考，听你建议”。" style="min-height:70px"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <div class="tool-block">
+          <div class="tool-block-title"><span class="idx">05</span>上线时间与预算</div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="entity">上线主体资质</label>
+              <select id="entity">
+                <option value="">请选择</option>
+                <option>个人</option>
+                <option>个体工商户</option>
+                <option>企业</option>
+                <option>还没有，需要咨询</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="launchDate">期望上线时间</label>
+              <input id="launchDate" type="text" placeholder="例如：12 月底前 / 不着急">
+            </div>
+            <div class="field">
+              <label for="budget">预算范围 <small>选填，便于匹配方案</small></label>
+              <input id="budget" type="text" placeholder="例如：3000～5000 元">
+            </div>
+            <div class="field">
+              <label for="maintenance">上线后是否需要维护</label>
+              <select id="maintenance">
+                <option value="">请选择</option>
+                <option>需要，先了解维护包</option>
+                <option>暂时不需要，先上线</option>
+                <option>团队自己能维护</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="notes">其他补充</label>
+              <textarea id="notes" placeholder="例如：已有源码但跑不起来；需要协助软著/备案；必须包含某项功能；已有哪些美术素材。" style="min-height:80px"></textarea>
+            </div>
+          </div>
+        </div>
+      </form>
+
+      <aside class="result-box" aria-live="polite">
+        <div class="r-label">需求摘要</div>
+        <div class="r-price range" style="font-size:22px">填好后点生成</div>
+        <div class="r-days">生成后可复制发到闲鱼私信，或打印保存。</div>
+        <textarea class="summary-area" id="intakeSummary" readonly aria-label="需求摘要" style="min-height:260px" placeholder="点击下方按钮生成结构化需求摘要"></textarea>
+        <button type="button" class="btn btn-lime btn-block btn-sm" id="genIntakeBtn">生成需求摘要</button>
+        <button type="button" class="btn btn-ghost btn-block btn-sm" id="printIntakeBtn">打印 / 保存为 PDF</button>
+        <a class="btn btn-ghost btn-block btn-sm" href="tools/estimator.html">先估个参考价 →</a>
+        <p class="tiny">本页面不上传、不保存数据；生成结果只显示在当前浏览器里。需求表内容仅用于项目沟通，最终以双方确认的报价单与合同为准。<br><a href="assets/docs/需求表.pdf" target="_blank" rel="noopener" style="color:#c9e265;text-decoration:underline;text-underline-offset:3px">下载空白需求表 PDF（打印填写）</a></p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/js/intake.js"></script>
+</body>
+</html>

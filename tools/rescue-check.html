@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小游戏源码救急体检 · 青禾互动</title>
+<meta name="description" content="小游戏二开/救急自检：项目跑不起来、审核被拒、广告回调异常、卡顿闪退，勾选问题获取初步判断与参考报价。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/demo.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body class="tool-page">
+<header class="demo-header">
+  <div class="container demo-header-inner">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1f5a44"/><path d="M12 30c7-1 12-4.6 15.4-10.2C29.7 16.2 31 12.6 31 8.5c-5.2.2-9.4 1.7-12.5 4.6C14.2 17 12.5 22.4 12 30Z" fill="#c9e265"/><path d="M13 34c4.4-4.6 8.9-7.8 14.4-10.2" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="35" cy="34" r="3.2" fill="#ea7440"/></svg>
+      <span class="brand-text"><span class="brand-name">青禾互动</span><span class="brand-sub">Cocos 小游戏 · 开发 / 上架 / 维护</span></span>
+    </a>
+    <a class="back-link" href="../index.html#tools">← 返回作品集</a>
+  </div>
+</header>
+
+<main class="tool-shell">
+  <div class="container">
+    <div class="tool-head">
+      <span class="eyebrow">互动工具 · 源码二开 / 救急</span>
+      <h1>源码救急，先做个 1 分钟体检</h1>
+      <p>项目跑不起来、审核被拒、广告没回调、卡顿闪退、想加功能……勾选你遇到的问题，右侧会给出初步判断和参考区间。复杂问题建议先做 99 元诊断（可抵后续开发费）。</p>
+    </div>
+
+    <div class="tool-layout">
+      <form class="tool-card" id="rescueForm" autocomplete="off">
+        <div class="tool-block">
+          <div class="tool-block-title"><span class="idx">01</span>你现在卡在哪</div>
+          <p class="tool-block-desc">可多选，选得越准确，初步判断越靠谱。</p>
+          <div class="check-grid" id="symptomOptions"></div>
+        </div>
+
+        <div class="tool-block">
+          <div class="tool-block-title"><span class="idx">02</span>源码情况</div>
+          <p class="tool-block-desc">源码是否完整，直接决定是“修”还是“重做”。</p>
+          <div class="option-grid" id="sourceOptions"></div>
+        </div>
+
+        <div class="tool-block">
+          <div class="tool-block-title"><span class="idx">03</span>目标平台</div>
+          <p class="tool-block-desc">可多选；跨平台适配会增加一些工作量。</p>
+          <div class="check-grid" id="rescuePlatforms"></div>
+        </div>
+      </form>
+
+      <aside class="result-box" aria-live="polite">
+        <div class="r-label">初步判断</div>
+        <div class="r-price range" id="rescuePrice">¥99 诊断</div>
+        <div class="r-days" id="rescueTime">先诊断，再给出明确修复方案</div>
+        <span class="pay-mode" id="rescueMode">诊断费可抵后续开发</span>
+        <ul class="r-list" id="rescueList"></ul>
+        <textarea class="summary-area" id="rescueSummary" readonly aria-label="救急体检结果"></textarea>
+        <button type="button" class="btn btn-lime btn-block btn-sm" id="copyRescueBtn">复制体检结果</button>
+        <a class="btn btn-ghost btn-block btn-sm" href="../intake.html">去填写需求表 →</a>
+        <p class="tiny">参考区间需结合实际代码质量与复现情况确认；不接破解授权锁、伪造资质、绕过审核或侵权换皮。</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/rescue-check.js"></script>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小游戏需求估价器 · 青禾互动</title>
+<meta name="description" content="选择类型、平台和功能，快速获得 Cocos 小游戏开发的参考报价区间与工期。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/demo.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body class="tool-page">
+<header class="demo-header">
+  <div class="container demo-header-inner">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1f5a44"/><path d="M12 30c7-1 12-4.6 15.4-10.2C29.7 16.2 31 12.6 31 8.5c-5.2.2-9.4 1.7-12.5 4.6C14.2 17 12.5 22.4 12 30Z" fill="#c9e265"/><path d="M13 34c4.4-4.6 8.9-7.8 14.4-10.2" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="35" cy="34" r="3.2" fill="#ea7440"/></svg>
+      <span class="brand-text"><span class="brand-name">青禾互动</span><span class="brand-sub">Cocos 小游戏 · 开发 / 上架 / 维护</span></span>
+    </a>
+    <a class="back-link" href="../index.html#tools">← 返回作品集</a>
+  </div>
+</header>
+
+<main class="tool-shell">
+  <div class="container">
+    <div class="tool-head">
+      <span class="eyebrow">互动工具 · 需求诊断</span>
+      <h1>30 秒估个参考价</h1>
+      <p>勾选你的类型、平台和功能，右侧会给出参考区间和预估工期。这是帮双方快速对齐预期的工具，<strong>不是最终报价</strong>；确认需求后再出正式报价单。</p>
+    </div>
+
+    <div class="tool-layout">
+      <form class="tool-card" id="estimatorForm" autocomplete="off">
+        <div class="tool-block">
+          <div class="tool-block-title"><span class="idx">01</span>项目类型</div>
+          <p class="tool-block-desc">你现在最想解决哪件事？</p>
+          <div class="option-grid cols-3" id="typeOptions"></div>
+        </div>
+
+        <div class="tool-block" id="platformBlock">
+          <div class="tool-block-title"><span class="idx">02</span>目标平台 <small style="font-family:var(--font-body);font-weight:400;font-size:11px;color:var(--muted)">可多选</small></div>
+          <p class="tool-block-desc">多选会自动计入多平台适配费用；具体能否上架取决于客户主体与平台资质。</p>
+          <div class="check-grid" id="platformOptions"></div>
+        </div>
+
+        <div class="tool-block" id="assetBlock">
+          <div class="tool-block-title"><span class="idx">03</span>你目前有什么</div>
+          <p class="tool-block-desc">有素材能显著减少设计和沟通成本，也能帮我们在报价时判断边界。</p>
+          <div class="check-grid" id="assetOptions"></div>
+        </div>
+
+        <div class="tool-block" id="addonBlock">
+          <div class="tool-block-title"><span class="idx">04</span>需要的功能</div>
+          <p class="tool-block-desc">基础版已包含核心玩法与交付；以下为常见加项，按需勾选。</p>
+          <div class="check-grid" id="addonOptions"></div>
+        </div>
+
+        <div class="tool-block" id="urgencyBlock">
+          <div class="tool-block-title"><span class="idx">05</span>期望周期</div>
+          <p class="tool-block-desc">加急需看当期排期，插队费按项目总价 25% 估算。</p>
+          <div class="option-grid" id="urgencyOptions">
+            <label class="option-card"><input type="radio" name="urgency" value="normal" checked><b>正常排期</b><small>按确认后的排期推进，通常先来后到</small></label>
+            <label class="option-card"><input type="radio" name="urgency" value="urgent"><b>加急 ⚡</b><small>尽量压缩周期，费用 +25%，视排期而定</small></label>
+          </div>
+        </div>
+      </form>
+
+      <aside class="result-box" aria-live="polite">
+        <div class="r-label">参考报价区间</div>
+        <div class="r-price range" id="resultPrice">¥3,000 - ¥5,000</div>
+        <div class="r-days" id="resultDays">预计 5～7 个工作日</div>
+        <span class="pay-mode" id="payMode">一次性项目 · 常规 433 分期</span>
+        <ul class="r-list" id="resultList"></ul>
+        <textarea class="summary-area" id="summaryText" readonly aria-label="需求摘要" placeholder="点击下方按钮生成需求摘要"></textarea>
+        <button type="button" class="btn btn-lime btn-block btn-sm" id="copySummaryBtn">复制需求摘要</button>
+        <a class="btn btn-ghost btn-block btn-sm" href="../intake.html">去填写完整需求表 →</a>
+        <p class="tiny">以上为参考区间，最终报价以需求表、验收标准和排期确认为准。不包含软著/备案/版号/服务器等第三方费用，不承诺任何收益或审核结果。</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/estimator.js"></script>
+</body>
+</html>

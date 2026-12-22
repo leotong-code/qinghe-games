@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青禾互动 · Cocos 小游戏开发 / 上架 / 维护</title>
+<meta name="description" content="青禾互动：专注 Cocos 小游戏开发、上架协助与长期维护。可玩 Demo、透明报价、节点验收，不承诺收益，不画赚钱的饼。">
+<meta property="og:title" content="青禾互动 · 做能上线的小游戏，不画赚钱的饼">
+<meta property="og:description" content="Cocos 小游戏开发、上架协助与长期维护。先玩 Demo，再估个价。">
+<meta property="og:image" content="assets/img/preview-wheel.png">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="index.html" aria-label="青禾互动首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1f5a44"/><path d="M12 30c7-1 12-4.6 15.4-10.2C29.7 16.2 31 12.6 31 8.5c-5.2.2-9.4 1.7-12.5 4.6C14.2 17 12.5 22.4 12 30Z" fill="#c9e265"/><path d="M13 34c4.4-4.6 8.9-7.8 14.4-10.2" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="35" cy="34" r="3.2" fill="#ea7440"/></svg>
+      <span class="brand-text"><span class="brand-name">青禾互动</span><span class="brand-sub">Cocos 小游戏 · 开发 / 上架 / 维护</span></span>
+    </a>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <a href="#services">产品与报价</a>
+      <a href="#demos">可玩 Demo</a>
+      <a href="#tools">互动工具</a>
+      <a href="#process">交付流程</a>
+      <a href="#faq">常见问题</a>
+      <a href="services.html">服务详情</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="intake.html">需求表</a>
+      <a class="btn btn-accent btn-sm" href="#contact">聊聊需求</a>
+      <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="siteNav">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Cocos 小游戏 · 开发 / 上架 / 维护</span>
+        <h1>做能上线的<span class="hl">小游戏</span>，<br>不画赚钱的饼。</h1>
+        <p class="hero-lead">面向门店、品牌与小团队的 <strong>Cocos 小游戏开发与维护</strong>。从可玩 Demo、需求梳理、开发测试，到上架协助和上线后的维护，边界写清楚、节点能验收。<br>不承诺收益，不承诺包过审，只交付看得见的东西。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="#demos">先玩一下 Demo →</a>
+          <a class="btn btn-ghost btn-lg" href="tools/estimator.html">30 秒估个参考价</a>
+        </div>
+        <div class="hero-trust">
+          <span>源码交付</span>
+          <span>节点验收</span>
+          <span>不承诺收益</span>
+          <span>维护有边界</span>
+          <span>微信 / 抖音 / H5 / TapTap</span>
+        </div>
+      </div>
+      <div class="phone-stage" aria-hidden="true">
+        <div class="phone-blob"></div>
+        <div class="floating-note note-a"><b>不画饼</b>不承诺收入<br>不承诺包过审</div>
+        <div class="floating-note note-b"><b>先看东西</b>3 个 Demo 可玩<br>工具先用后聊</div>
+        <div class="phone">
+          <div class="phone-screen">
+            <div class="phone-notch"></div>
+            <div class="phone-top"><span>9:41</span><span>青禾茶铺 · 会员日</span></div>
+            <div style="padding:10px 18px 0">
+              <div class="phone-title">秋日新品<br>幸运转盘</div>
+              <div class="phone-sub">点击中间按钮，试试手气</div>
+            </div>
+            <div class="phone-wheel-wrap">
+              <canvas id="heroWheel" width="640" height="640"></canvas>
+            </div>
+            <a class="phone-cta" href="demos/lucky-wheel.html">去玩可交互版 →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 个产品类目 -->
+  <section class="section section-alt" id="services">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">7 个产品类目</span>
+          <h2>从 99 元诊断，到从零定制</h2>
+          <p>每个类目都有明确的范围、交付物和价格区间。不确定选哪个，先用工具估一估，或者直接来聊。</p>
+        </div>
+        <a class="link-more" href="services.html">查看完整服务说明 →</a>
+      </div>
+      <div class="service-grid">
+        <a class="service-card reveal" href="services.html#diagnosis">
+          <div class="svc-top"><span class="svc-num">01 / 诊断</span><span class="svc-icon">🧭</span></div>
+          <div class="svc-title">需求诊断或方案</div>
+          <div class="svc-desc">把想法梳理成玩法、页面、边界和排期，给出可执行的方案与报价。</div>
+          <div class="svc-price">99 元起 · 可抵后续开发</div>
+          <span class="svc-link">用估价器先试试 →</span>
+        </a>
+        <a class="service-card reveal" href="services.html#launch">
+          <div class="svc-top"><span class="svc-num">02 / 上架</span><span class="svc-icon">🚀</span></div>
+          <div class="svc-title">上架协助或提审</div>
+          <div class="svc-desc">打包配置、材料清单、提交提审、按审核意见修改，不承诺包过审。</div>
+          <div class="svc-price">300～800 元 / 次</div>
+          <span class="svc-link">先过一遍自检清单 →</span>
+        </a>
+        <a class="service-card reveal" href="services.html#rescue">
+          <div class="svc-top"><span class="svc-num">03 / 救急</span><span class="svc-icon">🧰</span></div>
+          <div class="svc-title">源码二开或救急</div>
+          <div class="svc-desc">跑不起来、审核被拒、广告/分享/存档异常，或想加功能改 UI。</div>
+          <div class="svc-price">800～3000 元起</div>
+          <span class="svc-link">做个 1 分钟体检 →</span>
+        </a>
+        <a class="service-card reveal featured" href="services.html#template">
+          <div class="svc-top"><span class="svc-num">04 / 模板</span><span class="svc-icon">🎡</span></div>
+          <div class="svc-title">模板改造</div>
+          <div class="svc-desc">成熟玩法换品牌、奖项、文案与配色，适合门店活动快速上线。</div>
+          <div class="svc-price">1999～4999 元</div>
+          <span class="svc-link">玩一下转盘 Demo →</span>
+        </a>
+        <a class="service-card reveal" href="services.html#light">
+          <div class="svc-top"><span class="svc-num">05 / 轻定制</span><span class="svc-icon">🧋</span></div>
+          <div class="svc-title">轻定制小游戏</div>
+          <div class="svc-desc">合成、答题、消除、接物等轻玩法，按你的主题与规则定制。</div>
+          <div class="svc-price">5000～12000 元</div>
+          <span class="svc-link">玩合成 / 答题 Demo →</span>
+        </a>
+        <a class="service-card reveal" href="services.html#maintenance">
+          <div class="svc-top"><span class="svc-num">06 / 维护</span><span class="svc-icon">🛠️</span></div>
+          <div class="svc-title">维护包</div>
+          <div class="svc-desc">修 bug、跟平台适配、配合审核修改。只做维护，不加新功能。</div>
+          <div class="svc-price">500～1000 元 / 月</div>
+          <span class="svc-link">看巡检清单 →</span>
+        </a>
+        <a class="service-card reveal" href="services.html#custom">
+          <div class="svc-top"><span class="svc-num">07 / 定制</span><span class="svc-icon">🎮</span></div>
+          <div class="svc-title">从零定制</div>
+          <div class="svc-desc">从需求、原型、开发、测试到上架与维护的完整项目流程。</div>
+          <div class="svc-price">1.5 万元起</div>
+          <span class="svc-link">看交付流程 →</span>
+        </a>
+        <a class="service-card reveal" href="#contact" style="background:rgba(201,226,101,.34)">
+          <div class="svc-top"><span class="svc-num">?</span><span class="svc-icon">💬</span></div>
+          <div class="svc-title">不知道选哪个？</div>
+          <div class="svc-desc">把用途、参考和预算发过来，先帮你判断值不值得做、该从哪一步开始。</div>
+          <div class="svc-price">先聊，不收费</div>
+          <span class="svc-link">填写需求表 →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 可玩 Demo -->
+  <section class="section" id="demos">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">可玩 Demo</span>
+          <h2>先玩，再谈</h2>
+          <p>下面三个都是点开就能玩的 H5 原型，对应最常接的三类需求。正式交付按 Cocos Creator 工程，可打包为微信/抖音小游戏或 H5。</p>
+        </div>
+        <a class="link-more" href="services.html">Demo 背后的交付范围 →</a>
+      </div>
+      <div class="demo-grid">
+        <article class="demo-card reveal">
+          <a class="demo-thumb" href="demos/lucky-wheel.html" aria-label="打开门店抽奖转盘 Demo">
+            <span class="pill pill-orange demo-tag">模板改造</span>
+            <img src="assets/img/preview-wheel.png" alt="门店幸运转盘 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>门店幸运大转盘</h3>
+            <p>三套门店场景可切换，品牌、奖项、概率、核销码都能改。适合餐饮、烘焙、美业等门店活动。</p>
+            <div class="demo-meta"><span>抽奖转盘</span><span>品牌换肤</span><span>核销码</span><span>3～7 天</span></div>
+            <a class="btn btn-primary btn-sm" href="demos/lucky-wheel.html">玩一下 →</a>
+          </div>
+        </article>
+        <article class="demo-card reveal">
+          <a class="demo-thumb" href="demos/fruit-merge.html" aria-label="打开果茶合成 Demo">
+            <span class="pill pill-orange demo-tag">轻定制</span>
+            <img src="assets/img/preview-merge.png" alt="果茶合成 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>果茶合成</h3>
+            <p>4×4 合成玩法，计分、最高分、结束判断和模拟激励视频撤销都已跑通。可换成你的品牌元素或 IP。</p>
+            <div class="demo-meta"><span>合成玩法</span><span>广告位演示</span><span>本地存档</span><span>适配手机</span></div>
+            <a class="btn btn-primary btn-sm" href="demos/fruit-merge.html">玩一下 →</a>
+          </div>
+        </article>
+        <article class="demo-card reveal">
+          <a class="demo-thumb" href="demos/quiz.html" aria-label="打开答题闯关 Demo">
+            <span class="pill pill-orange demo-tag">轻定制</span>
+            <img src="assets/img/preview-quiz.png" alt="答题闯关 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>品牌答题闯关</h3>
+            <p>三套演示题库，倒计时、速度加分、解析、错题回顾和成绩分享都可用。适合会员活动与员工培训。</p>
+            <div class="demo-meta"><span>答题闯关</span><span>计分评级</span><span>题库替换</span><span>6～10 天</span></div>
+            <a class="btn btn-primary btn-sm" href="demos/quiz.html">玩一下 →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 互动工具 -->
+  <section class="section section-alt" id="tools">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">互动工具</span>
+          <h2>聊之前，先把账算清楚</h2>
+          <p>四个小工具覆盖诊断、上架、救急和维护，每个产品类目都有对应的自助入口。</p>
+        </div>
+      </div>
+      <div class="demo-grid">
+        <article class="demo-card tool reveal">
+          <a class="demo-thumb" href="tools/estimator.html" aria-label="打开需求估价器">
+            <div class="tool-preview">
+              <div class="tp-row"><b>项目类型</b><span>营销互动 / 轻定制</span></div>
+              <div class="tp-row"><b>目标平台</b><span>微信 · 抖音 · H5</span></div>
+              <div class="tp-row orange"><b>参考报价</b><span>¥3,000 - ¥5,000</span></div>
+            </div>
+          </a>
+          <div class="demo-body">
+            <h3>需求估价器</h3>
+            <p>勾选类型、平台、功能和周期，30 秒得到参考区间与工期，还能复制需求摘要。</p>
+            <a class="btn btn-primary btn-sm" href="tools/estimator.html">去估个价 →</a>
+          </div>
+        </article>
+        <article class="demo-card tool reveal">
+          <a class="demo-thumb" href="tools/launch-check.html" aria-label="打开上架自检清单">
+            <div class="tool-preview">
+              <div class="tp-row"><b>微信小游戏</b><span>准备度 71%</span></div>
+              <div class="tp-row"><b>抖音小游戏</b><span>软著 / 备案 / 版号</span></div>
+              <div class="tp-row orange"><b>还缺 3 项必查</b><span>查看清单 →</span></div>
+            </div>
+          </a>
+          <div class="demo-body">
+            <h3>上架自检清单</h3>
+            <p>按微信、抖音、TapTap、H5 分别列出主体、资质、内容、技术与变现的准备项。</p>
+            <a class="btn btn-primary btn-sm" href="tools/launch-check.html">检查我的项目 →</a>
+          </div>
+        </article>
+        <article class="demo-card tool reveal">
+          <a class="demo-thumb" href="tools/rescue-check.html" aria-label="打开源码救急体检">
+            <div class="tool-preview">
+              <div class="tp-row"><b>跑不起来</b><span>编译 / 打包失败</span></div>
+              <div class="tp-row"><b>审核被拒</b><span>定位驳回原因</span></div>
+              <div class="tp-row orange"><b>初步判断</b><span>¥800 - ¥3,000</span></div>
+            </div>
+          </a>
+          <div class="demo-body">
+            <h3>源码救急体检</h3>
+            <p>把卡住的问题和源码情况勾出来，得到初步判断、参考区间和需要准备的资料。</p>
+            <a class="btn btn-primary btn-sm" href="tools/rescue-check.html">给源码做个检查 →</a>
+          </div>
+        </article>
+        <article class="demo-card tool reveal">
+          <a class="demo-thumb" href="tools/maintenance-check.html" aria-label="打开维护巡检清单">
+            <div class="tool-preview">
+              <div class="tp-row"><b>基础维护</b><span>¥500 / 月</span></div>
+              <div class="tp-row"><b>标准维护</b><span>¥1,000 / 月</span></div>
+              <div class="tp-row orange"><b>本月巡检</b><span>已做 6 / 10 项</span></div>
+            </div>
+          </a>
+          <div class="demo-body">
+            <h3>维护巡检清单</h3>
+            <p>选方案、做月度巡检：SDK、广告回调、备份、证书与资质有效期一次过一遍。</p>
+            <a class="btn btn-primary btn-sm" href="tools/maintenance-check.html">安排一次巡检 →</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 价格速览 -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">价格速览</span>
+          <h2>明码标价，按范围做事</h2>
+          <p>标价是参考区间和起价，最终按需求表、验收标准和排期确认。报价里会写清楚包含什么、不包含什么。</p>
+        </div>
+        <a class="link-more" href="services.html#pricing-detail">查看完整报价单说明 →</a>
+      </div>
+      <div class="price-wrap">
+        <div class="table-card reveal">
+          <table class="price-table">
+            <thead>
+              <tr><th>产品</th><th>参考价格</th><th>通常包含</th><th>不包含</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>需求诊断或方案</td><td>99 元起</td><td>需求梳理、玩法/页面清单、技术方案与排期，可抵后续开发</td><td>完整设计稿、开发与素材制作</td></tr>
+              <tr><td>上架协助或提审</td><td>300～800 元/次</td><td>打包配置、材料整理、提交、按审核意见配合修改</td><td>软著 / 备案 / 版号代办、平台费用</td></tr>
+              <tr><td>源码二开或救急</td><td>800～3000 元起</td><td>问题定位、修复、功能小改、联调与说明文档</td><td>破解授权锁、绕过审核、侵权换皮</td></tr>
+              <tr><td>模板改造</td><td>1999～4999 元</td><td>成熟模板换品牌/奖项/文案/配色、基础部署、2 轮修改</td><td>全新玩法、后端系统、原创美术</td></tr>
+              <tr><td>轻定制小游戏</td><td>5000～12000 元</td><td>按主题定制玩法、界面、计分/题库、基础存档、测试与交付</td><td>版号、支付、买量与代运营</td></tr>
+              <tr><td>维护包</td><td>500～1000 元/月</td><td>bug 修复、平台基础适配、审核配合（按约定工时）</td><td>新增功能、美术重做、服务器与第三方费用</td></tr>
+              <tr><td>从零定制</td><td>1.5 万元起</td><td>需求、原型、开发、测试、上架协助与交付</td><td>软著/版号/服务器、买量运营、收益承诺</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="price-side reveal">
+          <div class="note-card">
+            <h3>付款与边界</h3>
+            <ul>
+              <li>常规按 433 分期：签约 40%、中期 30%、验收 30%</li>
+              <li>验收前交付带水印版本，尾款结清后交源码</li>
+              <li>含约定轮次修改，新增需求单独报价</li>
+              <li>不承诺收益、不承诺“包过审”</li>
+              <li>闲鱼担保交易，具体以报价单和合同为准</li>
+            </ul>
+            <a class="btn btn-lime btn-sm" href="tools/estimator.html">用估价器试一下 →</a>
+          </div>
+          <div class="card card-soft small muted reveal" style="padding:18px;border-radius:18px;line-height:1.75">
+            不确定预算够不够？先用需求表把用途、参考和上线时间发过来，我们会直接告诉你哪部分该做、哪部分可以先不做。
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 流程 -->
+  <section class="section section-alt" id="process">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">交付流程</span>
+          <h2>每一步都看得见</h2>
+          <p>从需求到上线，固定五个节点。每个节点有明确的产出和确认动作，避免“做完了才发现不是想要的”。</p>
+        </div>
+        <a class="link-more" href="process.html">查看流程、验收与维护说明 →</a>
+      </div>
+      <div class="steps">
+        <div class="step reveal"><span class="step-arrow">→</span><h4>需求诊断</h4><p>填需求表、看参考，确认用途、平台、预算和边界，给出方案与报价。</p></div>
+        <div class="step reveal"><span class="step-arrow">→</span><h4>报价与排期</h4><p>签报价单/合同，明确交付物、修改次数、验收标准、周期与付款节点。</p></div>
+        <div class="step reveal"><span class="step-arrow">→</span><h4>节点交付</h4><p>先出可玩 Demo 或阶段包，确认后再继续，避免一次性黑盒交付。</p></div>
+        <div class="step reveal"><span class="step-arrow">→</span><h4>验收与上架</h4><p>按验收单逐项测，交付构建包；协助提审并配合审核意见修改。</p></div>
+        <div class="step reveal"><span class="step-arrow">→</span><h4>交付与维护</h4><p>尾款结清交付源码与文档；进入保修期或维护包，边界写清楚。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 合作原则 -->
+  <section class="section" id="promise">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">合作原则</span>
+          <h2>先把丑话说在前面</h2>
+          <p>我们不靠承诺赚钱，靠把东西做出来、把边界写清楚。下面三条会写进每次合作。</p>
+        </div>
+      </div>
+      <div class="promise-grid">
+        <div class="promise reveal">
+          <div class="big-num">01</div>
+          <h4>不承诺收益</h4>
+          <p>小游戏能不能赚钱，取决于玩法、买量、运营和平台政策。我们只对开发、上架协助和维护负责，不卖“躺赚”的幻想。</p>
+        </div>
+        <div class="promise reveal">
+          <div class="big-num">02</div>
+          <h4>不承诺包过审</h4>
+          <p>审核结果由平台和你的主体资质决定。我们负责按规范准备、提交并配合修改；资质造假、擦边抄袭、刷广告的单不接。</p>
+        </div>
+        <div class="promise reveal">
+          <div class="big-num">03</div>
+          <h4>先小人后君子</h4>
+          <p>需求范围、修改次数、验收标准、付款节点、源码交付条件和维护边界，都在开工前写清楚；超出范围的另算。</p>
+        </div>
+      </div>
+      <div class="card reveal process-cols" style="margin-top:16px;padding:24px">
+        <div>
+          <h4 style="font-family:var(--font-display);font-size:19px;color:var(--green-deep);margin-bottom:8px">适合找我们的人</h4>
+          <ul class="info-list">
+            <li>门店 / 品牌 / 机构：有活动、会员互动、培训答题等具体用途</li>
+            <li>已有源码或半成品：需要修复、二开、上架或长期维护</li>
+            <li>小团队 / 个人：想做一款轻量小游戏，需要靠谱的外包开发</li>
+            <li>被低价开发或源码坑过，想找能写清楚范围、按节点交付的人</li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-family:var(--font-display);font-size:19px;color:var(--green-deep);margin-bottom:8px">不适合找我们的人</h4>
+          <ul class="info-list">
+            <li class="no">要求承诺“上架就赚钱 / 日入几百 / 包回本”</li>
+            <li class="no">预算几百块，要求做完整定制 + 后台 + 美术 + 长期维护</li>
+            <li class="no">想做换皮抄袭、侵权素材、擦边或赌博类内容</li>
+            <li class="no">希望伪造资质、绕过审核、刷广告或做违规代运营</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section section-alt" id="faq">
+    <div class="container">
+      <div class="section-head reveal">
+        <div>
+          <span class="eyebrow">常见问题</span>
+          <h2>你可能想先问清楚的事</h2>
+        </div>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item reveal">
+          <summary>你们能保证上架成功、或者保证赚钱吗？</summary>
+          <div class="faq-a">都不保证。上架结果由平台审核与你的主体资质、内容合规决定；收入取决于玩法、买量、运营与平台政策。我们能保证的是：按确认的需求交付、按平台规范准备材料、配合审核意见修改，并在合同里写清边界。任何向你承诺“包过审、包回本、日入几百”的，建议直接谨慎。</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>报价是怎么算的？为什么同一个类型价格差很多？</summary>
+          <div class="faq-a">小游戏是非标服务，价格主要取决于：玩法数量、是否需要后端/排行榜/后台、美术量级、平台数量、交互与动画复杂度、上线时间要求。你可以先用 <a href="tools/estimator.html">需求估价器</a> 得到参考区间，最终以需求表和报价单为准。</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>没有公司主体、没有软著，可以开发吗？</summary>
+          <div class="faq-a">开发和做 Demo 可以，但是否能上架、能否开广告或内购取决于平台规则和你的主体资质。微信、抖音、TapTap 对个人主体的开放程度不同，内购通常需要企业主体和版号；软著、备案、版号可以协助准备或代办（费用另计，不承诺包过）。详见 <a href="tools/launch-check.html">上架自检清单</a>。</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>源码归谁？交付什么？</summary>
+          <div class="faq-a">尾款结清后，交付约定范围内的项目源码、构建产物与必要文档，定制部分的源码归你所有；我们会保留通用框架、模板、工具和既有组件（如有）。使用的第三方素材会注明授权情况，或者由你提供并确认授权。具体以合同交付物清单为准。</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>维护包具体修什么？平台改规则导致游戏不能用了算吗？</summary>
+          <div class="faq-a">维护包覆盖 bug 修复、平台基础适配、审核配合与巡检；具体工时和响应时效按方案约定。新增玩法、换美术、重做页面属于新需求，单独报价。平台大版本升级或 SDK 重大变更视工作量评估，必要时单独排期。</div>
+        </details>
+        <details class="faq-item reveal">
+          <summary>在闲鱼怎么交易？为什么要先拍定金？</summary>
+          <div class="faq-a">建议走闲鱼担保交易：确认需求与报价后，先拍定金链接启动项目，按里程碑交付，验收后结清尾款。闲鱼标价可能是起价或定金，具体以报价单为准。所有需求变更、交付内容和验收标准，尽量在闲鱼聊天和合同里留痕，避免口头约定。</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 联系 CTA -->
+  <section class="section" id="contact">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <span class="pill pill-ghost" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2);margin-bottom:14px">从一次具体的沟通开始</span>
+          <h2>先聊清楚，再决定做不做</h2>
+          <p>把用途、参考案例、期望上线时间发过来，我们会先帮你判断：这件事值不值得做、该从诊断开始还是直接报价、哪些部分可以先不做。</p>
+          <div class="cta-actions">
+            <a class="btn btn-lime btn-lg" href="intake.html">填写需求表 →</a>
+            <a class="btn btn-ghost btn-lg" href="tools/estimator.html" style="border-color:rgba(255,255,255,.3);color:#fff">先估个价</a>
+          </div>
+        </div>
+        <div class="cta-side">
+          <h4>沟通后你会拿到</h4>
+          <ul>
+            <li>一份明确的范围与不包含项</li>
+            <li>参考报价与预计排期</li>
+            <li>可先试玩的 Demo 或阶段方案</li>
+            <li>一份写清交付与验收的报价单</li>
+          </ul>
+          <p class="small" style="color:rgba(255,255,255,.58);margin-top:12px;line-height:1.7">闲鱼店铺：青禾互动（开店后更新店铺链接）<br>购买与咨询请走闲鱼担保交易。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">青禾互动 · Cocos 小游戏开发</div>
+      <div style="margin-top:6px">开发 / 上架协助 / 维护 · 先看 Demo 再决定</div>
+    </div>
+    <div class="footer-links">
+      <a href="#demos">可玩 Demo</a>
+      <a href="services.html">服务详情</a>
+      <a href="process.html">流程与验收</a>
+      <a href="tools/estimator.html">需求估价器</a>
+      <a href="tools/launch-check.html">上架自检</a>
+      <a href="intake.html">需求表</a>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> 青禾互动 · 本站 Demo 为 H5 可玩原型，正式项目按 Cocos Creator 工程交付。我们不对游戏收益、审核结果或第三方平台政策作任何承诺。所有价格均为参考区间，最终以双方确认的报价单与合同为准。</p>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/js/hero-wheel.js"></script>
+</body>
+</html>

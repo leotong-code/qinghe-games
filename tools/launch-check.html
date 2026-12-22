@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小游戏上架自检清单 · 青禾互动</title>
+<meta name="description" content="微信、抖音、TapTap、H5 小游戏上架前准备清单：主体、软著、备案、版号、内容合规、技术提审与变现条件。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/demo.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+</head>
+<body class="tool-page">
+<header class="demo-header">
+  <div class="container demo-header-inner">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1f5a44"/><path d="M12 30c7-1 12-4.6 15.4-10.2C29.7 16.2 31 12.6 31 8.5c-5.2.2-9.4 1.7-12.5 4.6C14.2 17 12.5 22.4 12 30Z" fill="#c9e265"/><path d="M13 34c4.4-4.6 8.9-7.8 14.4-10.2" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="35" cy="34" r="3.2" fill="#ea7440"/></svg>
+      <span class="brand-text"><span class="brand-name">青禾互动</span><span class="brand-sub">Cocos 小游戏 · 开发 / 上架 / 维护</span></span>
+    </a>
+    <a class="back-link" href="../index.html#tools">← 返回作品集</a>
+  </div>
+</header>
+
+<main class="tool-shell">
+  <div class="container">
+    <div class="tool-head">
+      <span class="eyebrow">互动工具 · 上架协助</span>
+      <h1>上架前，先把这张清单过一遍</h1>
+      <p>按平台勾选你已准备好的事项，就能看到还缺什么。清单根据公开资料整理，<strong>具体以平台官方最新页面和你的审核后台为准</strong>；它不能保证审核通过，但能帮你少走弯路。</p>
+    </div>
+
+    <div class="tool-layout">
+      <section class="tool-card">
+        <div class="tabs" id="platformTabs" role="tablist" aria-label="选择平台"></div>
+        <div class="platform-note" id="platformIntro" style="font-size:13px;color:var(--muted);line-height:1.75;margin-bottom:14px"></div>
+        <div class="progress-wrap">
+          <div class="progress-track"><i class="progress-fill" id="launchProgress"></i></div>
+          <span class="progress-num" id="launchCount">0 / 0</span>
+        </div>
+        <div class="checklist" id="launchChecklist"></div>
+        <div class="tool-tip" id="launchTip"></div>
+        <div class="demo-actions" style="margin-top:14px">
+          <button type="button" class="btn btn-ghost btn-sm" id="resetPlatformBtn">清空当前平台勾选</button>
+          <a class="btn btn-ghost btn-sm" href="../tools/estimator.html?type=launch">估算上架协助费用 →</a>
+        </div>
+      </section>
+
+      <aside class="result-box" aria-live="polite">
+        <div class="r-label">上架准备度</div>
+        <div class="r-price range" id="launchReady">0%</div>
+        <div class="r-days" id="launchReadySub">勾选左侧已准备好的事项</div>
+        <ul class="r-list" id="launchMissList"></ul>
+        <textarea class="summary-area" id="launchSummary" readonly aria-label="上架自检结果"></textarea>
+        <button type="button" class="btn btn-lime btn-block btn-sm" id="copyLaunchBtn">复制自检结果</button>
+        <a class="btn btn-ghost btn-block btn-sm" href="../intake.html">去填写需求表 →</a>
+        <p class="tiny">本工具不收集你的信息，勾选只保存在本机浏览器。上架结果由平台审核与客户主体资质决定，不承诺包过审。</p>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/launch-check.js"></script>
+</body>
+</html>
