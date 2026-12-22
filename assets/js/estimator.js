@@ -3,8 +3,8 @@
   'use strict';
 
   var TYPES = [
-    { id: 'marketing', name: '营销互动', sub: '抽奖 / 集卡 / 打卡 / 转盘等门店活动', low: 2999, high: 4999, days: [5, 7], note: '模板改造或轻量互动游戏，含 H5 部署' },
-    { id: 'casual', name: '休闲小游戏', sub: '合成 / 消除 / 接物等轻玩法', low: 6000, high: 12000, days: [12, 18], note: '轻定制休闲小游戏，含基础计分与存档' },
+    { id: 'marketing', name: '营销互动', sub: '转盘 / 刮刮乐 / 集卡 / 答题等门店活动', low: 2999, high: 4999, days: [5, 7], note: '模板改造或轻量互动游戏，含 H5 部署' },
+    { id: 'casual', name: '休闲小游戏', sub: '打地鼠 / 贪吃蛇 / 接物 / 翻牌等轻玩法', low: 6000, high: 12000, days: [12, 18], note: '轻定制休闲小游戏，含基础计分与存档' },
     { id: 'quiz', name: '答题闯关', sub: '品牌答题 / 培训考核 / 知识竞赛', low: 2999, high: 5999, days: [6, 10], note: '含题库结构、计时计分与结果页' },
     { id: 'rescue', name: '源码二开 / 救急', sub: '跑不起来 / 审核被拒 / 接广告 / 改功能', low: 800, high: 3000, days: [2, 7], note: '按问题复杂度评估，先诊断再报价' },
     { id: 'launch', name: '上架协助 / 提审', sub: '打包、材料整理、提交与配合修改', low: 300, high: 800, days: [1, 3], note: '不含软著 / 备案 / 版号代办和平台费用' },

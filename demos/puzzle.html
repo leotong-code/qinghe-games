@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>品牌拼图挑战 Demo · 青禾互动</title>
+<meta name="description" content="可玩的小游戏 Demo：品牌拼图挑战，3×3 / 4×4 滑动拼图，支持鼠标点击、触屏与方向键，含计步、计时与最佳成绩。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/demo.css">
+<link rel="stylesheet" href="../assets/css/games.css">
+</head>
+<body class="demo-page">
+<header class="demo-header">
+  <div class="container demo-header-inner">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1f5a44"/><path d="M12 30c7-1 12-4.6 15.4-10.2C29.7 16.2 31 12.6 31 8.5c-5.2.2-9.4 1.7-12.5 4.6C14.2 17 12.5 22.4 12 30Z" fill="#c9e265"/><path d="M13 34c4.4-4.6 8.9-7.8 14.4-10.2" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="35" cy="34" r="3.2" fill="#ea7440"/></svg>
+      <span class="brand-text"><span class="brand-name">青禾互动</span><span class="brand-sub">Cocos 小游戏 · 开发 / 上架 / 维护</span></span>
+    </a>
+    <a class="back-link" href="../index.html#demos">← 返回作品集</a>
+  </div>
+</header>
+
+<main class="demo-shell">
+  <div class="container">
+    <div class="demo-layout">
+      <section class="stage-card puzzle-stage" aria-label="品牌拼图挑战演示">
+        <div class="stage-head">
+          <h1>品牌拼图挑战 · 可玩 Demo</h1>
+          <span class="pill pill-orange">益智互动 Demo</span>
+        </div>
+        <div class="game-hud">
+          <div class="game-stat"><span>步数</span><b id="puzzleMoves">0</b></div>
+          <div class="game-stat"><span>用时</span><b id="puzzleTime">00:00</b></div>
+          <div class="game-stat"><span>难度</span><b id="puzzleLevel">3×3</b></div>
+          <div class="game-stat"><span>最佳步数</span><b id="puzzleBest">—</b></div>
+        </div>
+        <div class="puzzle-wrap">
+          <div class="puzzle-board" id="puzzleBoard" role="application" aria-label="滑动拼图棋盘"></div>
+          <div class="puzzle-win" id="puzzleWin" hidden>
+            <span class="pill">完成挑战</span>
+            <h2>拼好了！</h2>
+            <p id="puzzleWinDesc"></p>
+            <button type="button" class="btn btn-primary" id="puzzleAgain">再来一局 →</button>
+          </div>
+        </div>
+        <div class="puzzle-controls">
+          <div class="puzzle-btns">
+            <button type="button" class="btn btn-primary btn-sm" id="puzzleShuffle">重新打乱</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="puzzlePeek">看原图</button>
+          </div>
+          <div class="puzzle-diff" role="group" aria-label="难度选择">
+            <button type="button" class="preset-btn active" data-size="3">3×3</button>
+            <button type="button" class="preset-btn" data-size="4">4×4</button>
+          </div>
+        </div>
+        <p class="merge-tip">点击空白格上下左右相邻的拼图块，让它滑入空白格；把打乱的图片拼回原样即完成。电脑也可以按方向键移动空白格，点「看原图」可以对照完整海报。</p>
+      </section>
+
+      <aside class="demo-info">
+        <div class="panel-card">
+          <span class="eyebrow">Demo 09 · 益智挑战</span>
+          <h2>把品牌海报做成可以玩的拼图</h2>
+          <p>这是「轻定制」类项目的可玩原型：3×3 / 4×4 滑动拼图、计步、计时、最佳成绩、原图对照与保证可解的随机打乱，适合品牌曝光、节日活动与门店互动。</p>
+          <h3>当前已实现</h3>
+          <ul class="info-list">
+            <li>3×3 与 4×4 两种难度，可随时切换</li>
+            <li>点击或方向键滑动拼图块，保证每次打乱都可解</li>
+            <li>步数、用时、最佳步数记录（按难度分别保存）</li>
+            <li>原图对照弹窗、完成弹窗与再来一局</li>
+          </ul>
+          <h3>正式项目可加</h3>
+          <ul class="info-list">
+            <li>换成品牌海报、新品图、活动主视觉或 IP 插画</li>
+            <li>上传自定义图片、难度选择、限时挑战</li>
+            <li>分享成绩、排行榜、完成发券与广告位</li>
+          </ul>
+          <div class="demo-actions">
+            <a class="btn btn-primary btn-sm" href="../tools/estimator.html?type=casual">估算我的同款报价 →</a>
+            <a class="btn btn-ghost btn-sm" href="../services.html#light">查看轻定制范围</a>
+          </div>
+          <p class="demo-note">演示为 H5 可玩原型，正式项目按 Cocos Creator 工程交付，可打包为微信/抖音小游戏或 H5。</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="puzzlePeekModal" role="dialog" aria-modal="true" aria-labelledby="puzzlePeekTitle">
+  <div class="modal-card puzzle-peek-card">
+    <button class="modal-close" id="puzzlePeekClose" type="button" aria-label="关闭">×</button>
+    <h3 id="puzzlePeekTitle">原图参考</h3>
+    <img src="../assets/img/puzzle-tea.png" alt="青禾茶铺拼图原图">
+    <button type="button" class="btn btn-primary btn-block" id="puzzlePeekOk">继续拼图 →</button>
+  </div>
+</div>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/games/puzzle.js"></script>
+</body>
+</html>

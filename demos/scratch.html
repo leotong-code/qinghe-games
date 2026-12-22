@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>幸运刮刮乐 Demo · 青禾互动</title>
+<meta name="description" content="可玩的小游戏 Demo：幸运刮刮乐，支持鼠标/手指刮开涂层、中奖概率、券码与一键刮开，适合门店活动与会员互动。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/demo.css">
+<link rel="stylesheet" href="../assets/css/games.css">
+</head>
+<body class="demo-page">
+<header class="demo-header">
+  <div class="container demo-header-inner">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1f5a44"/><path d="M12 30c7-1 12-4.6 15.4-10.2C29.7 16.2 31 12.6 31 8.5c-5.2.2-9.4 1.7-12.5 4.6C14.2 17 12.5 22.4 12 30Z" fill="#c9e265"/><path d="M13 34c4.4-4.6 8.9-7.8 14.4-10.2" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="35" cy="34" r="3.2" fill="#ea7440"/></svg>
+      <span class="brand-text"><span class="brand-name">青禾互动</span><span class="brand-sub">Cocos 小游戏 · 开发 / 上架 / 维护</span></span>
+    </a>
+    <a class="back-link" href="../index.html#demos">← 返回作品集</a>
+  </div>
+</header>
+
+<main class="demo-shell">
+  <div class="container">
+    <div class="demo-layout">
+      <section class="stage-card scratch-stage" aria-label="幸运刮刮乐互动演示">
+        <div class="stage-head">
+          <h1>幸运刮刮乐 · 可玩 Demo</h1>
+          <span class="pill pill-orange">营销互动 Demo</span>
+        </div>
+        <div class="scratch-top">
+          <div class="scratch-brand">
+            <div class="scratch-logo" aria-hidden="true">禾</div>
+            <div><b>青禾茶铺</b><small>会员日 · 好运刮刮卡</small></div>
+          </div>
+          <div class="scratch-chance" id="scratchChance">今日剩余 3 张</div>
+        </div>
+        <div class="scratch-outer">
+          <div class="scratch-card" id="scratchCard">
+            <div class="scratch-prize" id="scratchPrize">
+              <span class="sp-emoji" id="spEmoji">🧋</span>
+              <h3 id="spName">招牌果茶免单</h3>
+              <p id="spDesc"></p>
+              <div class="sp-code" id="spCode" hidden></div>
+            </div>
+            <canvas id="scratchCanvas" width="640" height="400" aria-label="刮刮乐涂层，按住鼠标或手指刮开"></canvas>
+          </div>
+        </div>
+        <div class="scratch-progress-row">
+          <div class="scratch-progress"><i id="scratchBar"></i></div>
+          <span id="scratchPct">已刮开 0%</span>
+        </div>
+        <div class="scratch-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="scratchNext" disabled>下一张 →</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="scratchReveal">一键刮开</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="scratchReset">重置演示</button>
+        </div>
+        <p class="scratch-tip">按住鼠标或手指在卡片上刮开涂层，刮开超过 55% 自动揭晓；也可以点「一键刮开」。中奖后生成独立券码，仅用于演示。</p>
+      </section>
+
+      <aside class="demo-info">
+        <div class="panel-card">
+          <span class="eyebrow">Demo 06 · 营销互动</span>
+          <h2>比转盘更有参与感的刮刮卡活动</h2>
+          <p>这是「模板改造」类项目的可玩原型：Canvas 涂层模拟真实刮卡手感，支持鼠标与触屏，中奖概率、奖品、券码都能替换，适合节日营销、会员回馈与门店活动。</p>
+          <h3>当前已实现</h3>
+          <ul class="info-list">
+            <li>Canvas 刮开涂层，实时计算刮开比例并自动揭晓</li>
+            <li>鼠标拖动 / 手机手指均可刮，支持「一键刮开」</li>
+            <li>5 档奖品与概率、独立券码、中奖弹窗与复制</li>
+            <li>每日 3 张、下一张、重置演示</li>
+          </ul>
+          <h3>奖品与概率（演示）</h3>
+          <div class="prize-list" id="scratchPrizeList"></div>
+          <h3>正式项目可加</h3>
+          <ul class="info-list">
+            <li>品牌 LOGO、主题色、卡面背景与活动规则</li>
+            <li>每人每日次数、库存、核销码与门店核销</li>
+            <li>分享加次数、会员积分、后台配置与数据导出</li>
+          </ul>
+          <div class="demo-actions">
+            <a class="btn btn-primary btn-sm" href="../tools/estimator.html?type=marketing">估算我的同款报价 →</a>
+            <a class="btn btn-ghost btn-sm" href="../services.html#template">查看模板改造范围</a>
+          </div>
+          <p class="demo-note">演示为 H5 可玩原型，正式项目按 Cocos Creator 工程交付，可打包为微信/抖音小游戏或 H5 活动页。</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="scratchModal" role="dialog" aria-modal="true" aria-labelledby="scratchModalTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="scratchModalClose" type="button" aria-label="关闭">×</button>
+    <span class="win-emoji" id="scratchModalEmoji">🎉</span>
+    <h3 id="scratchModalTitle">恭喜中奖</h3>
+    <p id="scratchModalDesc"></p>
+    <div class="coupon-code" id="scratchCoupon" hidden></div>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-block" id="scratchAgainBtn" type="button">再刮一张</button>
+      <button class="btn btn-ghost btn-block" id="scratchCopyBtn" type="button" hidden>复制券码</button>
+      <button class="btn btn-ghost btn-block" id="scratchCloseBtn" type="button">收下，关闭</button>
+    </div>
+  </div>
+</div>
+<div class="confetti-layer" id="scratchConfetti" aria-hidden="true"></div>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/games/scratch.js"></script>
+</body>
+</html>

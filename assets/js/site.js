@@ -91,6 +91,23 @@
 
   window.QH = { toast: toast, copyText: copyText };
 
+
+  // Demo 分类筛选
+  var filterRow = document.getElementById('demoFilters');
+  var demoGrid = document.getElementById('demoGrid');
+  if (filterRow && demoGrid) {
+    filterRow.addEventListener('click', function (e) {
+      var btn = e.target.closest('.filter-btn');
+      if (!btn) return;
+      var filter = btn.getAttribute('data-filter');
+      filterRow.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+      demoGrid.querySelectorAll('.demo-card').forEach(function (card) {
+        var show = filter === 'all' || card.getAttribute('data-cat') === filter;
+        card.hidden = !show;
+      });
+    });
+  }
+
   // 按 URL hash 高亮导航（可选）
   var path = location.pathname.split('/').pop() || 'index.html';
   document.querySelectorAll('.site-nav a').forEach(function (a) {

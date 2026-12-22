@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>欢乐打地鼠 Demo · 青禾互动</title>
+<meta name="description" content="可玩的小游戏 Demo：30 秒打地鼠挑战，支持鼠标、触屏与键盘 1-9，含连击加分、金鼠与炸弹，可换成品牌角色与活动奖励。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/demo.css">
+<link rel="stylesheet" href="../assets/css/games.css">
+</head>
+<body class="demo-page">
+<header class="demo-header">
+  <div class="container demo-header-inner">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1f5a44"/><path d="M12 30c7-1 12-4.6 15.4-10.2C29.7 16.2 31 12.6 31 8.5c-5.2.2-9.4 1.7-12.5 4.6C14.2 17 12.5 22.4 12 30Z" fill="#c9e265"/><path d="M13 34c4.4-4.6 8.9-7.8 14.4-10.2" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="35" cy="34" r="3.2" fill="#ea7440"/></svg>
+      <span class="brand-text"><span class="brand-name">青禾互动</span><span class="brand-sub">Cocos 小游戏 · 开发 / 上架 / 维护</span></span>
+    </a>
+    <a class="back-link" href="../index.html#demos">← 返回作品集</a>
+  </div>
+</header>
+
+<main class="demo-shell">
+  <div class="container">
+    <div class="demo-layout">
+      <section class="stage-card whack-stage" aria-label="打地鼠游戏演示">
+        <div class="stage-head">
+          <h1>欢乐打地鼠 · 可玩 Demo</h1>
+          <span class="pill pill-orange">休闲小游戏 Demo</span>
+        </div>
+        <div class="whack-hud">
+          <div class="whack-stat"><span>分数</span><b id="whackScore">0</b></div>
+          <div class="whack-stat"><span>连击</span><b id="whackCombo">×1</b></div>
+          <div class="whack-stat"><span>剩余时间</span><b id="whackTime">30s</b></div>
+          <div class="whack-stat"><span>最高分</span><b id="whackBest">0</b></div>
+        </div>
+        <div class="whack-board-wrap">
+          <div class="whack-board" id="whackBoard" role="application" aria-label="3乘3打地鼠棋盘"></div>
+          <div class="whack-overlay" id="whackOverlay">
+            <span class="pill">30 秒挑战</span>
+            <h2>敲中冒头的地鼠</h2>
+            <p>用鼠标点击或手机点按冒出来的地鼠；电脑也可以按键盘 <b>1～9</b> 对应九宫格位置。</p>
+            <div class="whack-rules">
+              <span>🐹 普通地鼠 +10</span><span>✨ 金鼠 +30</span><span>💣 炸弹 -15 并断连击</span>
+            </div>
+            <button type="button" class="btn btn-primary btn-lg" id="whackStart">开始游戏 →</button>
+          </div>
+        </div>
+        <div class="whack-legend">
+          <span>🐹 普通 +10</span><span>✨ 金鼠 +30</span><span>💣 炸弹 -15</span><span>连击越高加分越多</span>
+        </div>
+      </section>
+
+      <aside class="demo-info">
+        <div class="panel-card">
+          <span class="eyebrow">Demo 03 · 休闲小游戏</span>
+          <h2>打开就能玩的 30 秒打地鼠</h2>
+          <p>这是「轻定制」类项目的可玩原型：鼠标、触屏、键盘都能操作，带倒计时、连击加分、金鼠与炸弹、最高分记录。可以换成品牌吉祥物、商品图标或节日主题。</p>
+          <h3>当前已实现</h3>
+          <ul class="info-list">
+            <li>30 秒倒计时，分数 / 连击 / 最高分实时显示</li>
+            <li>普通地鼠、金色地鼠、炸弹三种目标与难度递增</li>
+            <li>鼠标点击、手机点按、键盘 1～9 三套操作方式</li>
+            <li>结束结算弹窗与再来一局，最高分本地保存</li>
+          </ul>
+          <h3>正式项目可加</h3>
+          <ul class="info-list">
+            <li>品牌角色 / 商品图替换，音效与背景音乐</li>
+            <li>关卡模式、每日任务、分享、排行榜</li>
+            <li>接入激励视频 / 插屏广告与优惠券核销</li>
+          </ul>
+          <div class="demo-actions">
+            <a class="btn btn-primary btn-sm" href="../tools/estimator.html?type=casual">估算我的同款报价 →</a>
+            <a class="btn btn-ghost btn-sm" href="../services.html#light">查看轻定制范围</a>
+          </div>
+          <p class="demo-note">演示为 H5 可玩原型，正式项目按 Cocos Creator 工程交付，可打包为微信/抖音小游戏或 H5 活动页。</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="whackModal" role="dialog" aria-modal="true" aria-labelledby="whackModalTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="whackModalClose" type="button" aria-label="关闭">×</button>
+    <span class="win-emoji" id="whackModalEmoji">🐹</span>
+    <h3 id="whackModalTitle">时间到！</h3>
+    <p id="whackModalDesc"></p>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-block" id="whackRestartBtn" type="button">再来一局</button>
+      <button class="btn btn-ghost btn-block" id="whackCloseBtn" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/games/whack.js"></script>
+</body>
+</html>

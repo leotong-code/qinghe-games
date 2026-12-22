@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>品牌翻翻乐 Demo · 青禾互动</title>
+<meta name="description" content="可玩的小游戏 Demo：品牌翻翻乐 4×4 记忆配对，支持计时、计步、偷看道具、最佳成绩与品牌卡面替换。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/demo.css">
+<link rel="stylesheet" href="../assets/css/games.css">
+</head>
+<body class="demo-page">
+<header class="demo-header">
+  <div class="container demo-header-inner">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1f5a44"/><path d="M12 30c7-1 12-4.6 15.4-10.2C29.7 16.2 31 12.6 31 8.5c-5.2.2-9.4 1.7-12.5 4.6C14.2 17 12.5 22.4 12 30Z" fill="#c9e265"/><path d="M13 34c4.4-4.6 8.9-7.8 14.4-10.2" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="35" cy="34" r="3.2" fill="#ea7440"/></svg>
+      <span class="brand-text"><span class="brand-name">青禾互动</span><span class="brand-sub">Cocos 小游戏 · 开发 / 上架 / 维护</span></span>
+    </a>
+    <a class="back-link" href="../index.html#demos">← 返回作品集</a>
+  </div>
+</header>
+
+<main class="demo-shell">
+  <div class="container">
+    <div class="demo-layout">
+      <section class="stage-card memory-stage" aria-label="品牌翻翻乐游戏演示">
+        <div class="stage-head">
+          <h1>品牌翻翻乐 · 可玩 Demo</h1>
+          <span class="pill pill-orange">益智互动 Demo</span>
+        </div>
+        <div class="game-hud">
+          <div class="game-stat"><span>已配对</span><b id="memPairs">0 / 8</b></div>
+          <div class="game-stat"><span>步数</span><b id="memMoves">0</b></div>
+          <div class="game-stat"><span>用时</span><b id="memTime">00:00</b></div>
+          <div class="game-stat"><span>最佳步数</span><b id="memBest">—</b></div>
+        </div>
+        <div class="mem-wrap">
+          <div class="mem-board" id="memBoard" role="grid" aria-label="4乘4翻牌配对棋盘"></div>
+          <div class="mem-overlay" id="memOverlay">
+            <span class="pill">4×4 · 8 对</span>
+            <h2>翻开两张相同的卡</h2>
+            <p>点击卡片翻开，连续翻开两张图案相同的卡即配对成功；全部 8 对配完即通关。步数越少越好。</p>
+            <div class="whack-rules"><span>🧋 8 组品牌图案</span><span>👀 偷看全部 1 次</span><span>步数越少越厉害</span></div>
+            <button type="button" class="btn btn-primary btn-lg" id="memStart">开始游戏 →</button>
+          </div>
+        </div>
+        <div class="mem-controls">
+          <div class="mem-btns">
+            <button type="button" class="btn btn-ghost btn-sm" id="memPeek" disabled>偷看全部 (1)</button>
+            <button type="button" class="btn btn-primary btn-sm" id="memRestart">重新开始</button>
+          </div>
+          <span class="small muted">卡面可换成品牌 Logo、产品图或 IP 角色</span>
+        </div>
+      </section>
+
+      <aside class="demo-info">
+        <div class="panel-card">
+          <span class="eyebrow">Demo 05 · 益智记忆</span>
+          <h2>把品牌和产品做成一对对翻牌记忆</h2>
+          <p>这是「轻定制」类项目的可玩原型：4×4 记忆配对、计时、计步、偷看道具、最佳成绩，全部用前端实现，适合品牌曝光、会员互动与亲子活动。</p>
+          <h3>当前已实现</h3>
+          <ul class="info-list">
+            <li>4×4 共 8 对卡片，随机洗牌与翻转配对动画</li>
+            <li>步数、用时、已配对数与最佳步数记录</li>
+            <li>「偷看全部」道具 1 次，帮助新手理解玩法</li>
+            <li>通关结算（星级 / 用时 / 步数）与再来一局</li>
+          </ul>
+          <h3>正式项目可加</h3>
+          <ul class="info-list">
+            <li>卡面换成品牌 Logo、产品图、菜品或课程单词</li>
+            <li>不同难度（3×4 / 4×4 / 4×6）、关卡与主题</li>
+            <li>分享成绩、排行榜、通关发券与广告位</li>
+          </ul>
+          <div class="demo-actions">
+            <a class="btn btn-primary btn-sm" href="../tools/estimator.html?type=casual">估算我的同款报价 →</a>
+            <a class="btn btn-ghost btn-sm" href="../services.html#light">查看轻定制范围</a>
+          </div>
+          <p class="demo-note">演示为 H5 可玩原型，正式项目按 Cocos Creator 工程交付，可打包为微信/抖音小游戏或 H5。</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="memModal" role="dialog" aria-modal="true" aria-labelledby="memModalTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="memModalClose" type="button" aria-label="关闭">×</button>
+    <span class="win-emoji" id="memModalEmoji">🎉</span>
+    <h3 id="memModalTitle">全部配对成功！</h3>
+    <p id="memModalDesc"></p>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-block" id="memRestartBtn" type="button">再来一局</button>
+      <button class="btn btn-ghost btn-block" id="memCloseBtn" type="button">看看棋盘</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/games/memory.js"></script>
+</body>
+</html>

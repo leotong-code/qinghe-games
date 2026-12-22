@@ -59,7 +59,7 @@
       <div class="phone-stage" aria-hidden="true">
         <div class="phone-blob"></div>
         <div class="floating-note note-a"><b>不画饼</b>不承诺收入<br>不承诺包过审</div>
-        <div class="floating-note note-b"><b>先看东西</b>3 个 Demo 可玩<br>工具先用后聊</div>
+        <div class="floating-note note-b"><b>先看东西</b>9 款 Demo 可玩<br>工具先用后聊</div>
         <div class="phone">
           <div class="phone-screen">
             <div class="phone-notch"></div>
@@ -114,16 +114,16 @@
         <a class="service-card reveal featured" href="services.html#template">
           <div class="svc-top"><span class="svc-num">04 / 模板</span><span class="svc-icon">🎡</span></div>
           <div class="svc-title">模板改造</div>
-          <div class="svc-desc">成熟玩法换品牌、奖项、文案与配色，适合门店活动快速上线。</div>
+          <div class="svc-desc">转盘、刮刮乐、集卡等成熟玩法换品牌与奖品，适合门店活动快速上线。</div>
           <div class="svc-price">1999～4999 元</div>
-          <span class="svc-link">玩一下转盘 Demo →</span>
+          <span class="svc-link">玩转盘 / 刮刮乐 / 集卡 →</span>
         </a>
         <a class="service-card reveal" href="services.html#light">
           <div class="svc-top"><span class="svc-num">05 / 轻定制</span><span class="svc-icon">🧋</span></div>
           <div class="svc-title">轻定制小游戏</div>
-          <div class="svc-desc">合成、答题、消除、接物等轻玩法，按你的主题与规则定制。</div>
+          <div class="svc-desc">打地鼠、贪吃蛇、接物、翻翻乐、答题等轻玩法，按你的主题定制。</div>
           <div class="svc-price">5000～12000 元</div>
-          <span class="svc-link">玩合成 / 答题 Demo →</span>
+          <span class="svc-link">玩休闲 / 益智 Demo →</span>
         </a>
         <a class="service-card reveal" href="services.html#maintenance">
           <div class="svc-top"><span class="svc-num">06 / 维护</span><span class="svc-icon">🛠️</span></div>
@@ -155,17 +155,24 @@
     <div class="container">
       <div class="section-head reveal">
         <div>
-          <span class="eyebrow">可玩 Demo</span>
+          <span class="eyebrow">9 款可玩 Demo</span>
           <h2>先玩，再谈</h2>
-          <p>下面三个都是点开就能玩的 H5 原型，对应最常接的三类需求。正式交付按 Cocos Creator 工程，可打包为微信/抖音小游戏或 H5。</p>
+          <p>9 款点开就能玩的 H5 原型，覆盖营销抽奖、集卡、答题、休闲动作、益智记忆与品牌拼图。正式交付按 Cocos Creator 工程，可打包为微信/抖音小游戏或 H5。</p>
         </div>
         <a class="link-more" href="services.html">Demo 背后的交付范围 →</a>
       </div>
-      <div class="demo-grid">
-        <article class="demo-card reveal">
-          <a class="demo-thumb" href="demos/lucky-wheel.html" aria-label="打开门店抽奖转盘 Demo">
+      <div class="filter-row reveal" id="demoFilters" role="group" aria-label="按类型筛选 Demo">
+        <button type="button" class="filter-btn active" data-filter="all">全部 <b>9</b></button>
+        <button type="button" class="filter-btn" data-filter="marketing">营销互动 <b>4</b></button>
+        <button type="button" class="filter-btn" data-filter="casual">休闲小游戏 <b>3</b></button>
+        <button type="button" class="filter-btn" data-filter="puzzle">益智挑战 <b>2</b></button>
+        <span class="filter-hint">点一下，看适合你场景的类型</span>
+      </div>
+      <div class="demo-grid" id="demoGrid">
+        <article class="demo-card reveal" data-cat="marketing">
+          <a class="demo-thumb" href="demos/lucky-wheel.html" aria-label="打开门店幸运大转盘 Demo">
             <span class="pill pill-orange demo-tag">模板改造</span>
-            <img src="assets/img/preview-wheel.png" alt="门店幸运转盘 Demo 预览" loading="lazy">
+            <img src="assets/img/preview-wheel.png" alt="门店幸运大转盘 Demo 预览" loading="lazy">
             <span class="play-chip">▶</span>
           </a>
           <div class="demo-body">
@@ -175,23 +182,36 @@
             <a class="btn btn-primary btn-sm" href="demos/lucky-wheel.html">玩一下 →</a>
           </div>
         </article>
-        <article class="demo-card reveal">
-          <a class="demo-thumb" href="demos/fruit-merge.html" aria-label="打开果茶合成 Demo">
-            <span class="pill pill-orange demo-tag">轻定制</span>
-            <img src="assets/img/preview-merge.png" alt="果茶合成 Demo 预览" loading="lazy">
+        <article class="demo-card reveal" data-cat="marketing">
+          <a class="demo-thumb" href="demos/scratch.html" aria-label="打开幸运刮刮乐 Demo">
+            <span class="pill pill-orange demo-tag">模板改造</span>
+            <img src="assets/img/preview-scratch.png" alt="幸运刮刮乐 Demo 预览" loading="lazy">
             <span class="play-chip">▶</span>
           </a>
           <div class="demo-body">
-            <h3>果茶合成</h3>
-            <p>4×4 合成玩法，带新手引导、10 级进化路线、下一块预告、提示和分数反馈；卡住了还能看广告撤销一步。</p>
-            <div class="demo-meta"><span>新手引导</span><span>进化路线</span><span>下一块预告</span><span>提示</span></div>
-            <a class="btn btn-primary btn-sm" href="demos/fruit-merge.html">玩一下 →</a>
+            <h3>幸运刮刮乐</h3>
+            <p>像真的刮刮卡一样用手指或鼠标刮开涂层，自动计算刮开比例；奖品概率、券码和每日次数都配好了。</p>
+            <div class="demo-meta"><span>Canvas 刮涂层</span><span>鼠标/触屏</span><span>券码</span><span>营销活动</span></div>
+            <a class="btn btn-primary btn-sm" href="demos/scratch.html">玩一下 →</a>
           </div>
         </article>
-        <article class="demo-card reveal">
-          <a class="demo-thumb" href="demos/quiz.html" aria-label="打开答题闯关 Demo">
+        <article class="demo-card reveal" data-cat="marketing">
+          <a class="demo-thumb" href="demos/collect.html" aria-label="打开集卡有礼 Demo">
+            <span class="pill pill-orange demo-tag">营销活动</span>
+            <img src="assets/img/preview-collect.png" alt="集卡有礼 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>集卡有礼</h3>
+            <p>5 张品牌卡抽卡收集，做任务加次数，重复卡可兑换未收集卡，集齐后领券，完整跑通一套集卡活动。</p>
+            <div class="demo-meta"><span>抽卡概率</span><span>卡册图鉴</span><span>任务加次数</span><span>集齐发券</span></div>
+            <a class="btn btn-primary btn-sm" href="demos/collect.html">玩一下 →</a>
+          </div>
+        </article>
+        <article class="demo-card reveal" data-cat="marketing">
+          <a class="demo-thumb" href="demos/quiz.html" aria-label="打开品牌答题闯关 Demo">
             <span class="pill pill-orange demo-tag">轻定制</span>
-            <img src="assets/img/preview-quiz.png" alt="答题闯关 Demo 预览" loading="lazy">
+            <img src="assets/img/preview-quiz.png" alt="品牌答题闯关 Demo 预览" loading="lazy">
             <span class="play-chip">▶</span>
           </a>
           <div class="demo-body">
@@ -201,7 +221,73 @@
             <a class="btn btn-primary btn-sm" href="demos/quiz.html">玩一下 →</a>
           </div>
         </article>
+        <article class="demo-card reveal" data-cat="casual">
+          <a class="demo-thumb" href="demos/whack.html" aria-label="打开欢乐打地鼠 Demo">
+            <span class="pill pill-orange demo-tag">轻定制</span>
+            <img src="assets/img/preview-whack.png" alt="欢乐打地鼠 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>欢乐打地鼠</h3>
+            <p>30 秒打地鼠挑战，鼠标、触屏、键盘 1～9 都能玩；普通/金色地鼠与炸弹，连击加分、最高分记录。</p>
+            <div class="demo-meta"><span>30 秒挑战</span><span>三端操作</span><span>连击加分</span><span>最高分</span></div>
+            <a class="btn btn-primary btn-sm" href="demos/whack.html">玩一下 →</a>
+          </div>
+        </article>
+        <article class="demo-card reveal" data-cat="casual">
+          <a class="demo-thumb" href="demos/snake.html" aria-label="打开果茶贪吃蛇 Demo">
+            <span class="pill pill-orange demo-tag">轻定制</span>
+            <img src="assets/img/preview-snake.png" alt="果茶贪吃蛇 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>果茶贪吃蛇</h3>
+            <p>经典贪吃蛇玩法，电脑方向键 / WASD、手机滑动与方向键都能控制；吃果子加速、金果奖励、暂停与最高分。</p>
+            <div class="demo-meta"><span>经典玩法</span><span>键盘/触屏</span><span>暂停</span><span>最高分</span></div>
+            <a class="btn btn-primary btn-sm" href="demos/snake.html">玩一下 →</a>
+          </div>
+        </article>
+        <article class="demo-card reveal" data-cat="casual">
+          <a class="demo-thumb" href="demos/catch.html" aria-label="打开接住好运 Demo">
+            <span class="pill pill-orange demo-tag">轻定制</span>
+            <img src="assets/img/preview-catch.png" alt="接住好运 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>接住好运</h3>
+            <p>30 秒接物挑战，鼠标、手指拖动或键盘控制托盘；接住果茶、蛋糕、礼物和幸运星，躲开炸弹。</p>
+            <div class="demo-meta"><span>30 秒挑战</span><span>连击</span><span>好运值</span><span>掉落加速</span></div>
+            <a class="btn btn-primary btn-sm" href="demos/catch.html">玩一下 →</a>
+          </div>
+        </article>
+        <article class="demo-card reveal" data-cat="puzzle">
+          <a class="demo-thumb" href="demos/memory.html" aria-label="打开品牌翻翻乐 Demo">
+            <span class="pill pill-orange demo-tag">益智互动</span>
+            <img src="assets/img/preview-memory.png" alt="品牌翻翻乐 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>品牌翻翻乐</h3>
+            <p>4×4 翻牌记忆配对，计步、计时、偷看道具与最佳成绩；卡面可换成品牌 Logo、产品图或 IP 角色。</p>
+            <div class="demo-meta"><span>记忆配对</span><span>偷看道具</span><span>计时计步</span><span>最佳成绩</span></div>
+            <a class="btn btn-primary btn-sm" href="demos/memory.html">玩一下 →</a>
+          </div>
+        </article>
+        <article class="demo-card reveal" data-cat="puzzle">
+          <a class="demo-thumb" href="demos/puzzle.html" aria-label="打开品牌拼图挑战 Demo">
+            <span class="pill pill-orange demo-tag">益智互动</span>
+            <img src="assets/img/preview-puzzle.png" alt="品牌拼图挑战 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>品牌拼图挑战</h3>
+            <p>3×3 / 4×4 滑动拼图，把品牌海报拼回原样；点击或方向键都能滑，带原图对照、计步计时与最佳成绩。</p>
+            <div class="demo-meta"><span>3×3 / 4×4</span><span>原图对照</span><span>方向键</span><span>最佳成绩</span></div>
+            <a class="btn btn-primary btn-sm" href="demos/puzzle.html">玩一下 →</a>
+          </div>
+        </article>
       </div>
+      <p class="small muted" style="margin-top:16px;line-height:1.75">所有 Demo 都支持电脑与手机操作；演示为 H5 可玩原型，正式项目按 Cocos Creator 工程交付，并可将玩法、素材、规则替换为你的品牌内容。不承诺收益，不承诺包过审。</p>
     </div>
   </section>
 

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>接住好运 Demo · 青禾互动</title>
+<meta name="description" content="可玩的小游戏 Demo：接住好运 30 秒接物挑战，支持鼠标、触屏与键盘操作，含连击、生命值、金星星与炸弹。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/demo.css">
+<link rel="stylesheet" href="../assets/css/games.css">
+</head>
+<body class="demo-page">
+<header class="demo-header">
+  <div class="container demo-header-inner">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1f5a44"/><path d="M12 30c7-1 12-4.6 15.4-10.2C29.7 16.2 31 12.6 31 8.5c-5.2.2-9.4 1.7-12.5 4.6C14.2 17 12.5 22.4 12 30Z" fill="#c9e265"/><path d="M13 34c4.4-4.6 8.9-7.8 14.4-10.2" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="35" cy="34" r="3.2" fill="#ea7440"/></svg>
+      <span class="brand-text"><span class="brand-name">青禾互动</span><span class="brand-sub">Cocos 小游戏 · 开发 / 上架 / 维护</span></span>
+    </a>
+    <a class="back-link" href="../index.html#demos">← 返回作品集</a>
+  </div>
+</header>
+
+<main class="demo-shell">
+  <div class="container">
+    <div class="demo-layout">
+      <section class="stage-card catch-stage" aria-label="接住好运游戏演示">
+        <div class="stage-head">
+          <h1>接住好运 · 可玩 Demo</h1>
+          <span class="pill pill-orange">休闲小游戏 Demo</span>
+        </div>
+        <div class="game-hud">
+          <div class="game-stat"><span>分数</span><b id="catchScore">0</b></div>
+          <div class="game-stat"><span>连击</span><b id="catchCombo">×1</b></div>
+          <div class="game-stat"><span>好运值</span><b id="catchLives">❤️❤️❤️</b></div>
+          <div class="game-stat"><span>剩余时间</span><b id="catchTime">30s</b></div>
+        </div>
+        <div class="catch-wrap" id="catchWrap">
+          <canvas id="catchCanvas" width="600" height="720" aria-label="接住好运游戏区域"></canvas>
+          <div class="catch-overlay" id="catchOverlay">
+            <span class="pill">30 秒挑战</span>
+            <h2>接住掉落的好运</h2>
+            <p>电脑：移动鼠标或按 ← → / A D 控制托盘。<br>手机：在画面上左右拖动。</p>
+            <div class="whack-rules"><span>🧋 🍰 +10</span><span>🎁 +20</span><span>⭐ +30</span><span>💣 扣 1 点好运值</span></div>
+            <button type="button" class="btn btn-primary btn-lg" id="catchStart">开始游戏 →</button>
+          </div>
+        </div>
+        <div class="catch-controls">
+          <div class="catch-btns">
+            <button type="button" class="btn btn-ghost btn-sm" data-cmove="left">← 左移</button>
+            <button type="button" class="btn btn-ghost btn-sm" data-cmove="right">右移 →</button>
+          </div>
+          <button type="button" class="btn btn-primary btn-sm" id="catchRestart">重新开始</button>
+        </div>
+        <p class="merge-tip">接住果茶、蛋糕、礼物和幸运星得分；接到炸弹会扣 1 点好运值并断连击。好运值用完或 30 秒倒计时结束，游戏结束。</p>
+      </section>
+
+      <aside class="demo-info">
+        <div class="panel-card">
+          <span class="eyebrow">Demo 07 · 休闲小游戏</span>
+          <h2>接住好运：简单上手、节奏越来越快的接物玩法</h2>
+          <p>这是「轻定制」类项目的可玩原型：Canvas 实时物理与碰撞、鼠标 / 触屏 / 键盘三套操作、连击加分、生命值、倒计时与最高分都可以直接复用，适合节日活动与品牌互动。</p>
+          <h3>当前已实现</h3>
+          <ul class="info-list">
+            <li>30 秒倒计时、3 点好运值、连击加分与掉落加速</li>
+            <li>鼠标移动、手机拖动、键盘 ← → / A D 控制托盘</li>
+            <li>多种掉落物：果茶、蛋糕、礼物、幸运星与炸弹</li>
+            <li>Canvas 粒子飘字、结束结算与最高分记录</li>
+          </ul>
+          <h3>正式项目可加</h3>
+          <ul class="info-list">
+            <li>换成品牌产品图、红包、优惠券或 IP 角色</li>
+            <li>音效、背景音乐、道具（磁铁 / 护盾 / 减速）</li>
+            <li>排行榜、分享、广告复活与奖励发放</li>
+          </ul>
+          <div class="demo-actions">
+            <a class="btn btn-primary btn-sm" href="../tools/estimator.html?type=casual">估算我的同款报价 →</a>
+            <a class="btn btn-ghost btn-sm" href="../services.html#light">查看轻定制范围</a>
+          </div>
+          <p class="demo-note">演示为 H5 可玩原型，正式项目按 Cocos Creator 工程交付，可打包为微信/抖音小游戏或 H5 活动页。</p>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<div class="modal" id="catchModal" role="dialog" aria-modal="true" aria-labelledby="catchModalTitle">
+  <div class="modal-card">
+    <button class="modal-close" id="catchModalClose" type="button" aria-label="关闭">×</button>
+    <span class="win-emoji" id="catchModalEmoji">🎁</span>
+    <h3 id="catchModalTitle">时间到！</h3>
+    <p id="catchModalDesc"></p>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-block" id="catchRestartBtn" type="button">再来一局</button>
+      <button class="btn btn-ghost btn-block" id="catchCloseBtn" type="button">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/games/catch.js"></script>
+</body>
+</html>

@@ -427,8 +427,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .hero { padding-top: 38px; }
   .hero-grid { grid-template-columns: 1fr; }
   .phone-stage { order: -1; margin: 6px auto 4px; max-width: 360px; width: 100%; }
-  .floating-note.note-a { left: 2px; top: 2%; }
-  .floating-note.note-b { right: 2px; bottom: 2%; }
+  .floating-note { display: none; }
   .demo-grid { grid-template-columns: 1fr 1fr; }
   .demo-grid .demo-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
   .price-wrap, .tool-layout { grid-template-columns: 1fr; }
@@ -473,4 +472,23 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   .site-header, .site-footer, .toast, .no-print { display: none !important; }
   body { background: #fff; }
   .card, .table-card { box-shadow: none; }
+}
+
+/* ---------- Demo 分类筛选 ---------- */
+.demo-card[hidden] { display: none; }
+.filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 18px; }
+.filter-btn {
+  border: 1px solid var(--line-strong); background: rgba(255, 253, 248, .76); color: var(--ink-2);
+  border-radius: 999px; padding: 8px 14px; font-size: 13px; font-weight: 600; transition: all .15s ease;
+  display: inline-flex; align-items: center; gap: 5px;
+}
+.filter-btn b { font-size: 11px; font-weight: 700; color: var(--orange); }
+.filter-btn:hover { border-color: var(--green); background: #fffdf8; }
+.filter-btn.active { background: var(--green); color: #fff; border-color: var(--green); }
+.filter-btn.active b { color: var(--lime); }
+.filter-hint { font-size: 11.5px; color: var(--muted); margin-left: 4px; }
+@media (max-width: 560px) {
+  .filter-row { gap: 6px; }
+  .filter-btn { padding: 7px 11px; font-size: 12.5px; }
+  .filter-hint { display: none; }
 }
