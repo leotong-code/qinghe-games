@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>互动 Demo 库：9 款可玩小游戏原型（开业/会员日/集卡/答题）｜青禾互动</title>
+<meta name="description" content="9 款可玩 H5 Demo：转盘、刮刮乐、集卡、答题、打地鼠、贪吃蛇、接物、翻翻乐、拼图；按开张/获客/复购阶段筛选，先玩再决定。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/site-v2.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href="../index.html" aria-label="青禾互动首页">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1f5a44"/><path d="M12 30c7-1 12-4.6 15.4-10.2C29.7 16.2 31 12.6 31 8.5c-5.2.2-9.4 1.7-12.5 4.6C14.2 17 12.5 22.4 12 30Z" fill="#c9e265"/><path d="M13 34c4.4-4.6 8.9-7.8 14.4-10.2" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="35" cy="34" r="3.2" fill="#ea7440"/></svg>
+      <span class="brand-text"><span class="brand-name">青禾互动</span><span class="brand-sub">小店增长一条龙</span></span>
+    </a>
+    <nav class="site-nav" id="siteNav" aria-label="主导航">
+      <div class="nav-drop">
+        <a href="../solutions/index.html">五阶段方案</a>
+        <div class="nav-sub">
+          <a href="../solutions/index.html"><b>五阶段总览</b><small>开张 → 获客 → 承接 → 复购 → 留存</small></a>
+          <a href="../solutions/open/index.html"><b>开张期 · 开张包</b><small>新店没人知道</small></a><a href="../solutions/acquire/index.html"><b>获客期 · 获客月包</b><small>没新客、不会拍</small></a><a href="../solutions/convert/index.html"><b>承接期 · 承接包</b><small>来了留不住</small></a><a href="../solutions/loyalty/index.html"><b>复购期 · 复购活动包</b><small>老客吃完就走</small></a><a href="../solutions/retain/index.html"><b>留存期 · 省心月包</b><small>消息回不过来、差评没人管</small></a>
+        </div>
+      </div>
+      <a href="../industries/index.html">行业方案</a>
+      <a href="../packages/index.html">套餐价格</a>
+      <a href="../demos/index.html" class="active">互动 Demo</a>
+      <a href="../samples/index.html">样板间</a>
+      <a href="../tools/index.html">小工具</a>
+    </nav>
+    <div class="header-actions">
+      <a class="btn btn-ghost btn-sm" href="../intake.html">需求表</a>
+      <a class="btn btn-accent btn-sm" href="../check/index.html">99 元生意体检</a>
+      <button class="nav-toggle" type="button" aria-label="打开导航" aria-expanded="false" aria-controls="siteNav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+    </div>
+  </div>
+</header>
+<main>
+
+<section class="biz-hero">
+  <div class="container">
+    <div class="breadcrumb"><a href="../index.html">首页</a> / <span>互动 Demo</span></div>
+    <div class="biz-kicker"><span class="pill pill-orange">互动 Demo 库</span><span class="muted">9 款可玩 H5 原型 · 按阶段或玩法筛选</span></div>
+    <h1>9 款点开就玩的互动 Demo。</h1>
+    <p class="lead">它们不是“作品展示墙”，而是五阶段服务里的工具：开业抽奖、会员日答题、集卡复购……按阶段筛选，看看哪一款适合你现在的生意。正式项目按 Cocos Creator 工程或 H5 交付，可换成你的品牌、奖品、题目与规则。</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="../check/index.html">99 元 生意体检 →</a>
+      <a class="btn btn-accent" href="../samples/index.html">看样板间（视频/海报/原型）</a>
+      <a class="btn btn-ghost" href="../services.html">看小游戏单项报价</a>
+    </div>
+  </div>
+</section>
+
+<section class="biz-section alt">
+  <div class="container">
+    <div class="biz-section-head reveal"><div><span class="eyebrow">先选阶段，再看玩法</span><h2>你的店现在最像哪一步？</h2><p>“开张 / 获客 / 复购”是 Demo 最常用的三个阶段；承接期（小程序/原型）和留存期（AI 客服/月报）请看样板间。</p></div></div>
+    <div class="filter-row reveal" id="stageFilters" role="group" aria-label="按阶段筛选 Demo">
+      <button type="button" class="filter-btn active" data-stage="all">全部阶段 <b>9</b></button>
+      <button type="button" class="filter-btn" data-stage="open">开张期 <b>4</b></button>
+      <button type="button" class="filter-btn" data-stage="acquire">获客期 <b>3</b></button>
+      <button type="button" class="filter-btn" data-stage="loyalty">复购 / 会员日 <b>8</b></button>
+    </div>
+    <div class="filter-row reveal" id="demoFilters" role="group" aria-label="按玩法类型筛选 Demo" style="margin-top:8px">
+      <button type="button" class="filter-btn active" data-filter="all">全部玩法 <b>9</b></button>
+      <button type="button" class="filter-btn" data-filter="marketing">营销互动 <b>4</b></button>
+      <button type="button" class="filter-btn" data-filter="casual">休闲小游戏 <b>3</b></button>
+      <button type="button" class="filter-btn" data-filter="puzzle">益智挑战 <b>2</b></button>
+      <span class="filter-hint">按阶段 + 玩法一起筛，结果会实时更新</span>
+    </div>
+    <div class="demo-grid" id="demoGrid">
+      <article class="demo-card reveal" data-cat="marketing" data-stage="open loyalty">
+          <a class="demo-thumb" href="../demos/lucky-wheel.html" aria-label="打开门店幸运大转盘 Demo">
+            <span class="pill pill-orange demo-tag">开张 · 复购</span>
+            <img src="../assets/img/preview-wheel.png" alt="门店幸运大转盘 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>门店幸运大转盘</h3>
+            <p>三套门店场景可切换，品牌、奖项、概率、库存、核销码都能改；抽奖记录可模拟核销，实时改品牌名与每日次数。</p>
+            <div class="demo-meta"><span>奖品库存</span><span>模拟核销</span><span>商家配置</span><span>3～7 天</span></div>
+            <p class="small muted" style="font-size:12px;margin:2px 0 4px">适合：开业活动 / 会员日 / 复购抽奖</p>
+            <a class="btn btn-primary btn-sm" href="../demos/lucky-wheel.html">玩一下 →</a>
+          </div>
+        </article><article class="demo-card reveal" data-cat="marketing" data-stage="open loyalty">
+          <a class="demo-thumb" href="../demos/scratch.html" aria-label="打开幸运刮刮乐 Demo">
+            <span class="pill pill-orange demo-tag">开张 · 复购</span>
+            <img src="../assets/img/preview-scratch.png" alt="幸运刮刮乐 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>幸运刮刮乐</h3>
+            <p>像真的刮刮卡一样用手指或鼠标刮开涂层，自动计算刮开比例；奖品概率、券码和每日次数都配好了。</p>
+            <div class="demo-meta"><span>Canvas 刮涂层</span><span>鼠标/触屏</span><span>券码</span><span>营销活动</span></div>
+            <p class="small muted" style="font-size:12px;margin:2px 0 4px">适合：开业抽奖 / 节日活动 / 到店礼</p>
+            <a class="btn btn-primary btn-sm" href="../demos/scratch.html">玩一下 →</a>
+          </div>
+        </article><article class="demo-card reveal" data-cat="marketing" data-stage="loyalty">
+          <a class="demo-thumb" href="../demos/collect.html" aria-label="打开集卡有礼 Demo">
+            <span class="pill pill-orange demo-tag">复购 · 会员日</span>
+            <img src="../assets/img/preview-collect.png" alt="集卡有礼 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>集卡有礼</h3>
+            <p>5 张品牌卡抽卡收集，做任务加次数，重复卡可兑换未收集卡，集齐后领券，完整跑通一套集卡活动。</p>
+            <div class="demo-meta"><span>抽卡概率</span><span>卡册图鉴</span><span>任务加次数</span><span>集齐发券</span></div>
+            <p class="small muted" style="font-size:12px;margin:2px 0 4px">适合：集卡复购 / 会员日 / 老客召回</p>
+            <a class="btn btn-primary btn-sm" href="../demos/collect.html">玩一下 →</a>
+          </div>
+        </article><article class="demo-card reveal" data-cat="marketing" data-stage="acquire">
+          <a class="demo-thumb" href="../demos/quiz.html" aria-label="打开品牌答题闯关 Demo">
+            <span class="pill pill-orange demo-tag">获客 · 互动</span>
+            <img src="../assets/img/preview-quiz.png" alt="品牌答题闯关 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>品牌答题闯关</h3>
+            <p>3 套题库每套 10 题，每局随机抽 8 题并打乱选项；排错、跳过道具、连对显示、本机排行和成绩卡都能体验。</p>
+            <div class="demo-meta"><span>随机抽题</span><span>排错/跳过</span><span>本机排行</span><span>成绩卡</span></div>
+            <p class="small muted" style="font-size:12px;margin:2px 0 4px">适合：品牌知识 / 招生答题 / 会员日互动</p>
+            <a class="btn btn-primary btn-sm" href="../demos/quiz.html">玩一下 →</a>
+          </div>
+        </article><article class="demo-card reveal" data-cat="casual" data-stage="open loyalty">
+          <a class="demo-thumb" href="../demos/whack.html" aria-label="打开欢乐打地鼠 Demo">
+            <span class="pill pill-orange demo-tag">开张 · 会员日</span>
+            <img src="../assets/img/preview-whack.png" alt="欢乐打地鼠 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>欢乐打地鼠</h3>
+            <p>30 秒打地鼠挑战，鼠标、触屏、键盘 1～9 都能玩；普通/金色地鼠与炸弹，连击加分、最高分记录。</p>
+            <div class="demo-meta"><span>30 秒挑战</span><span>三端操作</span><span>连击加分</span><span>最高分</span></div>
+            <p class="small muted" style="font-size:12px;margin:2px 0 4px">适合：开业暖场 / 会员日小游戏 / 排队等位</p>
+            <a class="btn btn-primary btn-sm" href="../demos/whack.html">玩一下 →</a>
+          </div>
+        </article><article class="demo-card reveal" data-cat="casual" data-stage="loyalty">
+          <a class="demo-thumb" href="../demos/snake.html" aria-label="打开果茶贪吃蛇 Demo">
+            <span class="pill pill-orange demo-tag">复购 · 会员日</span>
+            <img src="../assets/img/preview-snake.png" alt="果茶贪吃蛇 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>果茶贪吃蛇</h3>
+            <p>经典贪吃蛇玩法，电脑方向键 / WASD、手机滑动与方向键都能控制；吃果子加速、金果奖励、暂停与最高分。</p>
+            <div class="demo-meta"><span>经典玩法</span><span>键盘/触屏</span><span>暂停</span><span>最高分</span></div>
+            <p class="small muted" style="font-size:12px;margin:2px 0 4px">适合：会员日小游戏 / 社群互动 / 到店挑战</p>
+            <a class="btn btn-primary btn-sm" href="../demos/snake.html">玩一下 →</a>
+          </div>
+        </article><article class="demo-card reveal" data-cat="casual" data-stage="open loyalty">
+          <a class="demo-thumb" href="../demos/catch.html" aria-label="打开接住好运 Demo">
+            <span class="pill pill-orange demo-tag">开张 · 会员日</span>
+            <img src="../assets/img/preview-catch.png" alt="接住好运 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>接住好运</h3>
+            <p>30 秒接物挑战，鼠标、手指拖动或键盘控制托盘；接住果茶、蛋糕、礼物和幸运星，躲开炸弹。</p>
+            <div class="demo-meta"><span>30 秒挑战</span><span>连击</span><span>好运值</span><span>掉落加速</span></div>
+            <p class="small muted" style="font-size:12px;margin:2px 0 4px">适合：开业互动 / 节日小游戏 / 会员日挑战</p>
+            <a class="btn btn-primary btn-sm" href="../demos/catch.html">玩一下 →</a>
+          </div>
+        </article><article class="demo-card reveal" data-cat="puzzle" data-stage="acquire loyalty">
+          <a class="demo-thumb" href="../demos/memory.html" aria-label="打开品牌翻翻乐 Demo">
+            <span class="pill pill-orange demo-tag">获客 · 会员日</span>
+            <img src="../assets/img/preview-memory.png" alt="品牌翻翻乐 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>品牌翻翻乐</h3>
+            <p>4×4 翻牌记忆配对，计步、计时、偷看道具与最佳成绩；卡面可换成品牌 Logo、产品图或 IP 角色。</p>
+            <div class="demo-meta"><span>记忆配对</span><span>偷看道具</span><span>计时计步</span><span>最佳成绩</span></div>
+            <p class="small muted" style="font-size:12px;margin:2px 0 4px">适合：品牌记忆 / 会员日互动 / 社群活动</p>
+            <a class="btn btn-primary btn-sm" href="../demos/memory.html">玩一下 →</a>
+          </div>
+        </article><article class="demo-card reveal" data-cat="puzzle" data-stage="acquire loyalty">
+          <a class="demo-thumb" href="../demos/puzzle.html" aria-label="打开品牌拼图挑战 Demo">
+            <span class="pill pill-orange demo-tag">获客 · 会员日</span>
+            <img src="../assets/img/preview-puzzle.png" alt="品牌拼图挑战 Demo 预览" loading="lazy">
+            <span class="play-chip">▶</span>
+          </a>
+          <div class="demo-body">
+            <h3>品牌拼图挑战</h3>
+            <p>3×3 / 4×4 滑动拼图，把品牌海报拼回原样；点击或方向键都能滑，带原图对照、计步计时与最佳成绩。</p>
+            <div class="demo-meta"><span>3×3 / 4×4</span><span>原图对照</span><span>方向键</span><span>最佳成绩</span></div>
+            <p class="small muted" style="font-size:12px;margin:2px 0 4px">适合：品牌海报 / 新品预热 / 会员日挑战</p>
+            <a class="btn btn-primary btn-sm" href="../demos/puzzle.html">玩一下 →</a>
+          </div>
+        </article>
+    </div>
+    <p class="small muted" style="margin-top:16px;line-height:1.75">所有 Demo 都支持电脑与手机操作；演示为 H5 可玩原型，正式项目按 Cocos Creator 工程交付，并可将玩法、素材、规则替换为你的品牌内容。不承诺收益，不承诺包过审。</p>
+  </div>
+</section>
+
+<section class="biz-section">
+  <div class="container">
+    <div class="biz-section-head reveal"><div><span class="eyebrow">更多交付样品</span><h2>除了小游戏，还有视频、海报和小程序原型</h2><p>样板间用同一家“青禾茶铺（样板店）”把五个阶段的交付物串起来，方便你判断我们能不能做、做到什么程度。</p></div><a class="link-more" href="../samples/index.html">进入样板间 →</a></div>
+    <div class="related-demos">
+      <article class="demo-card related-demo">
+        <a class="rd-thumb-link" href="../samples/index.html#opening" aria-label="查看开张物料样板"><img src="../assets/img/samples/poster-open.png" alt="青禾茶铺开业海报样板" loading="lazy"></a>
+        <div class="rd-body"><b>开张物料样板</b><p>开业海报、会员日海报、集卡海报、菜单、价目表、30 天活动日历。</p><div class="demo-meta"><span>海报</span><span>菜单</span><span>30 天日历</span></div><a class="rd-link" href="../samples/index.html#opening">看开张物料 →</a></div>
+      </article>
+      <article class="demo-card related-demo">
+        <a class="rd-thumb-link" href="../samples/index.html#video" aria-label="查看视频脚本样板"><div class="rd-thumb">🎬</div></a>
+        <div class="rd-body"><b>数字人视频脚本样板</b><p>3 条 15～20 秒竖屏脚本与分镜：开业邀约、会员日/新品、集卡有礼。</p><div class="demo-meta"><span>3 条脚本</span><span>分镜</span><span>AI 标识提醒</span></div><a class="rd-link" href="../samples/index.html#video">看视频脚本 →</a></div>
+      </article>
+      <article class="demo-card related-demo">
+        <a class="rd-thumb-link" href="../samples/prototype.html" aria-label="打开小程序可点击原型"><img src="../assets/img/samples/preview-prototype.png" alt="青禾茶铺小程序原型预览" loading="lazy"></a>
+        <div class="rd-body"><b>承接小程序可点击原型</b><p>点单自提、预约留座、会员积分、优惠券模拟核销；储值仅作合规示意。</p><div class="demo-meta"><span>可点击</span><span>点单/预约</span><span>会员/优惠券</span></div><a class="rd-link" href="../samples/prototype.html">打开原型 →</a></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="contact" style="padding-top:0">
+    <div class="container">
+      <div class="cta-band reveal">
+        <div>
+          <span class="pill pill-ghost" style="background:rgba(255,255,255,.1);color:#fff;border-color:rgba(255,255,255,.2);margin-bottom:14px">Demo 只是开始</span>
+          <h2>喜欢哪一款？先看它适合你店里的哪一步</h2>
+          <p>99 元体检会告诉你：现在最该补开张、获客、承接、复购还是留存；要不要用小游戏、用哪一款、配什么活动与物料。</p>
+          <div class="cta-actions">
+            <a class="btn btn-lime btn-lg" href="../check/index.html">99 元 做个生意体检 →</a>
+            <a class="btn btn-ghost btn-lg" href="../intake.html" style="border-color:rgba(255,255,255,.3);color:#fff">填写需求表</a>
+          </div>
+        </div>
+        <div class="cta-side">
+          <h4>沟通后你会拿到</h4>
+          <ul>
+            <li>你在五阶段里的位置与优先级建议</li>
+            <li>推荐套餐组合与参考预算</li>
+            <li>写清包含/不包含、周期与验收的报价单</li>
+            <li>可以先看样板或先做一项，不强制打包</li>
+          </ul>
+          <p class="small" style="color:rgba(255,255,255,.58);margin-top:12px;line-height:1.7">闲鱼店铺：青禾互动（开店后更新店铺链接）<br>不承诺收益 / 客流 / 回本，按交付验收。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <div class="footer-brand">青禾互动 · 小店增长一条龙</div>
+      <div style="margin-top:6px">开张 / 获客 / 承接 / 复购 / 留存｜本地小店增长服务</div>
+    </div>
+    <div class="footer-links">
+      <a href="../solutions/index.html">五阶段方案</a>
+      <a href="../industries/index.html">行业方案</a>
+      <a href="../packages/index.html">套餐价格</a>
+      <a href="../demos/index.html">可玩 Demo</a>
+      <a href="../samples/index.html">样板间</a>
+      <a href="../tools/index.html">小工具</a>
+      <a href="../process.html">流程与验收</a>
+      <a href="../intake.html">需求表</a>
+    </div>
+    <p class="footer-note">© <span data-year>2026</span> 青禾互动 · 不承诺收益、客流、审核结果或平台排名；不做代运营、投流、刷评或违规业务。样板间与 Demo 中“青禾茶铺（样板店）”等均为演示内容，不冒充真实案例；所有价格均为参考区间，最终以双方确认的报价单与合同为准。</p>
+  </div>
+</footer>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

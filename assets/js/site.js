@@ -92,20 +92,39 @@
   window.QH = { toast: toast, copyText: copyText };
 
 
-  // Demo 分类筛选
+  // Demo 筛选：支持“玩法类型 + 适用阶段”组合筛
   var filterRow = document.getElementById('demoFilters');
+  var stageRow = document.getElementById('stageFilters');
   var demoGrid = document.getElementById('demoGrid');
-  if (filterRow && demoGrid) {
-    filterRow.addEventListener('click', function (e) {
-      var btn = e.target.closest('.filter-btn');
-      if (!btn) return;
-      var filter = btn.getAttribute('data-filter');
-      filterRow.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+  if (demoGrid && (filterRow || stageRow)) {
+    var fType = 'all';
+    var fStage = 'all';
+    var applyDemoFilters = function () {
       demoGrid.querySelectorAll('.demo-card').forEach(function (card) {
-        var show = filter === 'all' || card.getAttribute('data-cat') === filter;
+        var cat = card.getAttribute('data-cat') || '';
+        var stages = (card.getAttribute('data-stage') || '').split(' ');
+        var show = (fType === 'all' || cat === fType) && (fStage === 'all' || stages.indexOf(fStage) !== -1);
         card.hidden = !show;
       });
-    });
+    };
+    if (filterRow) {
+      filterRow.addEventListener('click', function (e) {
+        var btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        fType = btn.getAttribute('data-filter');
+        filterRow.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        applyDemoFilters();
+      });
+    }
+    if (stageRow) {
+      stageRow.addEventListener('click', function (e) {
+        var btn = e.target.closest('.filter-btn');
+        if (!btn) return;
+        fStage = btn.getAttribute('data-stage');
+        stageRow.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        applyDemoFilters();
+      });
+    }
   }
 
   // 按 URL hash 高亮导航（可选）
