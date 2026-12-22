@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>青禾茶铺 · 小程序可点击原型｜青禾互动样板间</title>
+<meta name="description" content="承接包样板：青禾茶铺预约/点单/会员/优惠券小程序可点击原型，样板演示，非真实小程序。">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+<link rel="stylesheet" href="../assets/css/demo.css">
+<link rel="stylesheet" href="../assets/css/samples.css">
+</head>
+<body class="proto-page">
+<header class="demo-header">
+  <div class="container demo-header-inner">
+    <a class="brand" href="../index.html">
+      <svg class="brand-mark" viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="14" fill="#1f5a44"/><path d="M12 30c7-1 12-4.6 15.4-10.2C29.7 16.2 31 12.6 31 8.5c-5.2.2-9.4 1.7-12.5 4.6C14.2 17 12.5 22.4 12 30Z" fill="#c9e265"/><path d="M13 34c4.4-4.6 8.9-7.8 14.4-10.2" stroke="#fffdf8" stroke-width="2.6" stroke-linecap="round" fill="none"/><circle cx="35" cy="34" r="3.2" fill="#ea7440"/></svg>
+      <span class="brand-text"><span class="brand-name">青禾互动</span><span class="brand-sub">小店增长一条龙 · 样板间</span></span>
+    </a>
+    <a class="back-link" href="./index.html">← 返回样板间</a>
+  </div>
+</header>
+
+<main class="proto-shell">
+  <div class="container">
+    <div class="proto-banner">可点击原型 · 样板演示，非真实小程序；本原型不涉及真实支付、储值与个人数据</div>
+    <div class="proto-layout">
+      <div class="proto-phone" id="protoPhone">
+        <div class="proto-app">
+          <div class="proto-status"><span>9:41</span><span>青禾茶铺 · 样板店</span><span>··· ◉</span></div>
+
+          <div class="proto-screens">
+            <!-- 首页 -->
+            <section class="proto-screen active" data-screen="home">
+              <div class="p-hero">
+                <div class="p-hero-top"><span>青禾茶铺</span><span class="p-pill">样板店</span></div>
+                <h2>一杯好茶<br>一份好运</h2>
+                <p>会员日集卡进行中 · 集齐 5 张换招牌果茶免单</p>
+                <div class="p-hero-actions">
+                  <button type="button" class="p-btn" data-go="order">立即点单</button>
+                  <button type="button" class="p-btn ghost" data-go="member">会员集卡</button>
+                </div>
+              </div>
+              <div class="p-quick">
+                <button type="button" data-go="order">🧋<span>点单自提</span></button>
+                <button type="button" data-open="reserve">📅<span>预约留座</span></button>
+                <button type="button" data-go="member">💳<span>会员中心</span></button>
+                <button type="button" data-go="me">🎟️<span>我的券</span></button>
+              </div>
+              <div class="p-card p-promo">
+                <span class="p-tag orange">活动</span>
+                <b>集卡有礼 · 集齐 5 张换免单</b>
+                <p>每消费 1 杯得 1 次抽卡机会；重复卡可兑换未收集卡。</p>
+                <div class="p-row"><span class="p-progress-text">当前进度：2 / 5 张</span><a class="p-link" href="../demos/collect.html">去玩集卡 Demo →</a></div>
+              </div>
+              <div class="p-section-title">店长推荐 <small>今日现做</small></div>
+              <div class="p-products" id="homeProducts"></div>
+            </section>
+
+            <!-- 点单 / 预约 -->
+            <section class="proto-screen" data-screen="order">
+              <div class="p-title-row"><b>点单 / 预约</b><span class="p-pill light">青禾茶铺</span></div>
+              <div class="p-seg" role="tablist">
+                <button type="button" class="active" data-seg="pickup">自提点单</button>
+                <button type="button" data-seg="reserve">预约留座</button>
+              </div>
+              <div id="pickupPanel">
+                <div class="p-cats" id="orderCats"></div>
+                <div class="p-products" id="orderProducts"></div>
+              </div>
+              <div id="reservePanel" hidden>
+                <div class="p-card p-reserve">
+                  <div class="p-reserve-label">选择日期</div>
+                  <div class="p-chip-row" id="reserveDates"></div>
+                  <div class="p-reserve-label">到店时间</div>
+                  <div class="p-chip-row" id="reserveTimes"></div>
+                  <div class="p-reserve-label">用餐人数</div>
+                  <div class="p-chip-row" id="reservePeople"></div>
+                  <div class="p-field">
+                    <label for="reserveNote">备注（选填）</label>
+                    <input id="reserveNote" type="text" placeholder="例如：需要靠窗座位 / 带小朋友" maxlength="40">
+                  </div>
+                  <button type="button" class="p-btn block" id="reserveSubmit">提交预约</button>
+                  <p class="p-tiny">样板演示：提交后仅在当前页面记录，不会发送到真实门店。</p>
+                </div>
+              </div>
+              <div class="p-cartbar" id="cartBar" hidden>
+                <div><b id="cartTotal">¥0</b><small id="cartText">未选购商品</small></div>
+                <button type="button" class="p-btn" id="checkoutBtn">去结算</button>
+              </div>
+            </section>
+
+            <!-- 会员 -->
+            <section class="proto-screen" data-screen="member">
+              <div class="p-title-row"><b>会员中心</b><span class="p-pill light">样板会员</span></div>
+              <div class="p-member-card">
+                <div class="p-member-top"><span>青禾会员 · 银卡</span><span class="p-pill lime">会员日周三</span></div>
+                <div class="p-member-num"><b id="memberPoints">1280</b><small>可用积分</small></div>
+                <div class="p-member-foot"><span id="memberCoupons">3 张优惠券</span><button type="button" class="p-mini-btn" id="memberCodeBtn">会员码</button></div>
+              </div>
+              <div class="p-benefits">
+                <span>🥤 周三第二杯半价</span><span>⭐ 消费 1 元积 1 分</span><span>🎁 积分兑券/周边</span>
+              </div>
+              <div class="p-card p-collect">
+                <div class="p-row"><b>集卡进度 <span id="memberCollectText">2 / 5</span></b><a class="p-link" href="../demos/collect.html">去集卡 →</a></div>
+                <div class="p-mini-cards" id="memberCards"></div>
+                <p class="p-tiny">集齐 5 张可兑换招牌果茶免单券；点上方链接可体验完整集卡 Demo。</p>
+              </div>
+              <div class="p-section-title">积分兑换</div>
+              <div class="p-exchange" id="exchangeList"></div>
+              <div class="p-card p-stored">
+                <div class="p-row"><b>储值功能示意</b><span class="p-pill light">未开通</span></div>
+                <p class="p-tiny">真实储值/预付需商家主体、支付与预付卡合规开通；本样板不提供充值，仅展示入口位置。</p>
+                <button type="button" class="p-btn ghost block" disabled>暂未开通</button>
+              </div>
+            </section>
+
+            <!-- 我的 -->
+            <section class="proto-screen" data-screen="me">
+              <div class="p-title-row"><b>我的</b><span class="p-pill light">样板用户</span></div>
+              <div class="p-card p-user">
+                <div class="p-avatar">禾</div>
+                <div><b>微信用户 · 青禾会员</b><small>青禾茶铺（样板店）</small></div>
+              </div>
+              <div class="p-section-title">我的优惠券 <small id="couponCount"></small></div>
+              <div class="p-coupons" id="couponList"></div>
+              <div class="p-section-title">我的订单 / 预约</div>
+              <div class="p-orders" id="orderList"></div>
+              <div class="p-card p-help">
+                <div class="p-row"><b>需要帮忙？</b><button type="button" class="p-mini-btn" id="protoServiceBtn">联系门店</button></div>
+                <p class="p-tiny">营业时间 10:00—22:00 · 客服与评价回复为样板演示</p>
+              </div>
+            </section>
+          </div>
+
+          <nav class="proto-tabbar" aria-label="原型底部导航">
+            <button type="button" class="active" data-tab="home"><span>🏠</span>首页</button>
+            <button type="button" data-tab="order"><span>🧋</span>点单</button>
+            <button type="button" data-tab="member"><span>💳</span>会员</button>
+            <button type="button" data-tab="me"><span>👤</span>我的</button>
+          </nav>
+
+          <div class="proto-sheet" id="protoSheet" hidden>
+            <div class="proto-sheet-mask" data-close-sheet></div>
+            <div class="proto-sheet-card">
+              <button type="button" class="proto-sheet-close" id="sheetClose" aria-label="关闭">×</button>
+              <div id="sheetContent"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <aside class="proto-side">
+        <span class="eyebrow">承接期 · 可点击原型</span>
+        <h1>点单 / 预约 / 会员 / 优惠券<br>小程序原型</h1>
+        <p>这是「承接包」的首版可点击原型，手机和电脑都能点：加购下单、预约留座、会员积分、优惠券模拟核销、订单记录。真实小程序会按客户主体资质与类目，用成熟模板/合作方交付。</p>
+        <ul class="info-list">
+          <li>首页：品牌、活动入口、快捷功能、店长推荐</li>
+          <li>点单：加购 → 选自提时间 → 提交订单 → 订单记录</li>
+          <li>预约：选日期 / 时段 / 人数 → 提交预约</li>
+          <li>会员：积分、等级、集卡进度、积分兑换</li>
+          <li>我的：优惠券模拟核销、订单与预约记录</li>
+        </ul>
+        <div class="proto-note"><b>边界说明：</b>储值只展示入口示意，不提供真实充值；支付、会员、优惠券核销在真实项目中需接客户商户号与平台规则；本原型所有数据仅保存在当前页面。</div>
+        <div class="demo-actions">
+          <a class="btn btn-primary btn-sm" href="../intake.html">想要同款方案？填需求表 →</a>
+          <a class="btn btn-ghost btn-sm" href="./index.html">← 返回样板间</a>
+        </div>
+      </aside>
+    </div>
+  </div>
+</main>
+
+<script src="../assets/js/site.js"></script>
+<script src="../assets/js/prototype.js"></script>
+</body>
+</html>
