@@ -50,6 +50,20 @@
     if (window.QH) window.QH.toast('需求摘要已生成，请复制发送');
   });
 
+
+  // 从「小程序选配器」带入选配清单
+  (function () {
+    var fromBuilder = /[?&]from=builder/.test(location.search);
+    var saved = '';
+    try { saved = localStorage.getItem('qh_builder_summary') || ''; } catch (e) {}
+    if (!saved) return;
+    var f = document.getElementById('features');
+    if (fromBuilder && f && !f.value.trim()) f.value = saved;
+    var notes = document.getElementById('notes');
+    if (fromBuilder && notes && !notes.value.trim()) notes.value = '来自「小程序选配器」的选配清单，已带入玩法/功能需求；请补充称呼、联系方式与期望时间。';
+    if (fromBuilder && window.QH) window.QH.toast('已带入你的选配清单，补充信息后生成摘要');
+  })();
+
   document.getElementById('printIntakeBtn').addEventListener('click', function () {
     if (!summaryEl.value) {
       if (window.QH) window.QH.toast('先点一下「生成需求摘要」再打印');
